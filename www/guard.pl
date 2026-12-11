@@ -24,3 +24,14 @@ for my $src (['get', $ENV{QUERY_STRING}||''], ['post', $post]) {
     }
 }
 1;
+
+# 書き込み・管理操作のあとに閲覧ページを静的に再生成する
+END {
+    my ($me) = ($0 =~ m{([^/]+)$});
+    if (($ENV{REQUEST_METHOD}||'') eq 'POST' && $me =~ /^(megabbs|kanri|delete|allremake)\.cgi$/ && !$ENV{MEGA_STATICGEN}) {
+        local $ENV{MEGA_STATICGEN} = 1;
+        local $?;
+        require './staticgen.pl';
+        MegaStatic::run();
+    }
+}

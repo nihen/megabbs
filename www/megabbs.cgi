@@ -629,7 +629,7 @@ if ($vires eq "on"){$location = "$cgizpath/readres.cgi?bo=$board\&vi=$res&i=on";
 else{$location = "$htmlzpath/$board/i/index.html";}
 }
 elsif ($vires eq "on"){$location = "$cgizpath/readres.cgi?bo=$board\&vi=$res\&rm=75";}
-elsif($FORM{new} eq "on" && $FORM{jump} ne "on"){$location = "$cgizpath/new.cgi";}
+elsif($FORM{new} eq "on" && $FORM{jump} ne "on"){$location = "$htmlzpath/new.html";}
 
 
 ###----html作成
@@ -856,12 +856,12 @@ _EOF_
 else{print HTML "<br>";}
 if($new eq "はい" && $newbo eq "はい"){
 print HTML<<"_EOF_";
-<a href=$cgizpath/new.cgi>最新20件 on $sitename</a><a href=$cgizpath/new.cgi?i=on>(i)</a>　
+<a href=$htmlzpath/new.html>最新20件 on $sitename</a><a href=$htmlzpath/new_i.html>(i)</a>　
 _EOF_
 }
 print HTML<<"_EOF_";
 <a href=$cgizpath/readnextpage.cgi?ST=$ST&ED=$ED&bo=$board>次のページを見る</a>　
-<a href=$cgizpath/readtitle.cgi?bo=$board&br=on target=_blank>過去ログメニュ</a><a href=$cgizpath/readtitle.cgi?bo=$board target=_blank>ー</a>
+<a href=$htmlzpath/$board/subject_br.html target=_blank>過去ログメニュ</a><a href=$htmlzpath/$board/subject.html target=_blank>ー</a>
 　<a href=./index.html>リロード</a></b>
 </TD>
   </TR>
@@ -947,7 +947,7 @@ print HTML<<"_EOF_";
 <hr><b>
 <font size=2>
 <a href=$cgizpath/readnextpage.cgi?ST=$ST&ED=$ED&bo=$board>次のページを見る</a>　
-<a href=$cgizpath/readtitle.cgi?bo=$board&br=on target=_blank>過去ログメニュ</a><a href=$cgizpath/readtitle.cgi?bo=$board target=_blank>ー</a>　
+<a href=$htmlzpath/$board/subject_br.html target=_blank>過去ログメニュ</a><a href=$htmlzpath/$board/subject.html target=_blank>ー</a>　
 <a href=./index.html>リロード</a></b>
 　全文検索
 <input name=word>

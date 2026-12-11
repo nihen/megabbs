@@ -1,0 +1,68 @@
+# staticgen.pl - 閲覧ページを静的HTMLに書き出す（2026年追加）
+# 書き込み・管理操作のあとに guard.pl の END から呼ばれる。
+#  - 板ごとのスレ一覧:   <board>/subject.html, subject_br.html   (readtitle.cgi の出力)
+#  - 最新20件:           new.html, new_i.html                     (new.cgi の出力)
+#  - スレ全体/最新50/100: <board>/res/<vi>.html, <vi>_l50.html, <vi>_l100.html (readres.cgi の出力)
+# 生成したHTMLと板トップ内の readres.cgi へのリンクは、静的ページへのリンクに書き換える。
+package MegaStatic;
+our ($htmlpath, $htmlz, $cgiz) = ('.', '', '');
+
+sub render {
+    my ($script, $qs) = @_;
+    local %ENV = (%ENV, REQUEST_METHOD => 'GET', QUERY_STRING => $qs, CONTENT_LENGTH => 0);
+    delete $ENV{HTTP_ACCEPT_ENCODING};
+    open(my $ph, '-|', $^X, $script) or return;
+    local $/; my $out = <$ph>; close $ph;
+    $out =~ s/\A.*?\r?\n\r?\n//s;               # CGIヘッダを落とす
+    return $out;
+}
+sub relink {
+    my $h = shift;
+    # スレ全体・最新50/100 は静的ページへ
+    $h =~ s{(?:https?://[^"'\s>]*/|\./)?readres\.cgi\?bo=(\w+)&vi=(\d+)(?:&rm=(50|100))?(?=["'\s>])}
+           {"$htmlz/$1/res/$2" . ($3 ? "_l$3" : "") . ".html"}ge;
+    # それ以外（レス番号指定・範囲指定・i-mode）は CGI へ絶対URLで
+    $h =~ s{(?<![/\w])(?:\./)?readres\.cgi\?}{$cgiz/readres.cgi?}g;
+    return $h;
+}
+sub save {
+    my ($path, $html) = @_;
+    return unless defined $html && length $html;
+    open(my $fh, '>', "$path.tmp") or return; print $fh relink($html); close $fh;
+    rename "$path.tmp", $path;
+}
+sub relink_file {
+    my $path = shift;
+    open(my $fh, '<', $path) or return; local $/; my $h = <$fh>; close $fh;
+    my $n = relink($h);
+    save($path, $h) if $n ne $h;
+}
+sub run {
+    if (open(my $c, '<', './config.cgi')) {
+        my @c = <$c>; close $c; tr/\r\n//d for @c;
+        ($htmlpath, $htmlz, $cgiz) = ($c[35] || '.', $c[36], $c[37]);
+    }
+    open(my $b, '<', './board.txt') or return;
+    my @boards = grep { defined && /^\w+$/ && -d "$htmlpath/$_" } map { (split /<>/)[0] } <$b>;
+    close $b;
+    for my $board (@boards) {
+        my $d = "$htmlpath/$board";
+        save("$d/subject.html",    render('./readtitle.cgi', "bo=$board"));
+        save("$d/subject_br.html", render('./readtitle.cgi', "bo=$board&br=on"));
+        mkdir "$d/res", 0777;
+        for my $txt (glob("$d/txt/${board}_*a.txt")) {
+            my ($vi) = $txt =~ /_(\d+)a\.txt$/ or next;
+            my $out = "$d/res/$vi.html";
+            my $src = (sort { $b <=> $a } map { (stat)[9] || 0 } $txt, "$d/txt/${board}_${vi}b.txt")[0];
+            next if -e $out && (stat $out)[9] >= $src;
+            save($out,              render('./readres.cgi', "bo=$board&vi=$vi"));
+            save("$d/res/${vi}_l50.html",  render('./readres.cgi', "bo=$board&vi=$vi&rm=50"));
+            save("$d/res/${vi}_l100.html", render('./readres.cgi', "bo=$board&vi=$vi&rm=100"));
+        }
+        relink_file("$d/index.html");
+        relink_file($_) for grep { (stat)[9] > time - 300 } glob("$d/html/*.html");
+    }
+    save("$htmlpath/new.html",   render('./new.cgi', ''));
+    save("$htmlpath/new_i.html", render('./new.cgi', 'i=on'));
+}
+1;

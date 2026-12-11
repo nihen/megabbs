@@ -131,7 +131,7 @@ print"</font><br><br>\n";
 if($FORM{ED}<=$lognewsuu){print "<a href=\"./readnextpage.cgi?ST=$sttd&ED=$eddd&bo=$FORM{bo}\"><b>次のページを見る</a>\n";}
 print <<"EOF";
 <hr>
-<a href="$cgizpath/readtitle.cgi?bo=$FORM{bo}&br=on" target="_blank">過去ログメニュ</a><a href="$cgizpath/readtitle.cgi?bo=$FORM{bo}" target="_blank">ー</a>
+<a href="$htmlzpath/$FORM{bo}/subject_br.html" target="_blank">過去ログメニュ</a><a href="$htmlzpath/$FORM{bo}/subject.html" target="_blank">ー</a>
 <a href="./readnextpage.cgi?ST=$FORM{ST}&ED=$FORM{ED}&bo=$FORM{bo}">リロード</a>　<a href="$htmlzpath/$FORM{bo}/index.html">この掲示板のトップへ戻る</a></b></font>
 </TD>
   </TR>

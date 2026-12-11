@@ -114,7 +114,7 @@ $table<tbody><tr>
   <tr>
     <td valign="top"><A href="#20">▲</A>00<A href="#1">▼</A><a name="0"><a name="21"><b>最新20件 on $sitename</b>$subtitle
 </font></td>
-    <td valign="top" align="right"> <a href="./new.cgi">リロード</a>　<A href="#20">▲</A>00<A href="#1">▼</A><a name="0"><a name="21"></td>
+    <td valign="top" align="right"> <a href="./new.html">リロード</a>　<A href="#20">▲</A>00<A href="#1">▼</A><a name="0"><a name="21"></td>
   </tr>
 </table>
 <BASEFONT SIZE=3 FACE="ＭＳ ゴシック">
@@ -175,7 +175,7 @@ close(LOG);
 
 print <<"_EOF_";
 <hr>
-<a href="./new.cgi">リロード</a></b></font>
+<a href="./new.html">リロード</a></b></font>
 </TD>
   </TR>
 </TABLE>
@@ -227,7 +227,7 @@ $table3<TR><TD>
 <td height="0"><A href="#$count2">▲</A>$count4<A href="#$count3">▼</A>
 <B><FONT color="$titlecolor" size=+1>$suba</FONT></B>　($BBS{$board})
 </td>
-    <td height="0" align="right"><a href="./readres.cgi?bo=$board\&vi=$logg" target="_blank">全レス</a>　<a href="./readres.cgi?bo=$board\&vi=$logg\&rm=50" target="_blank">最新50件</a>　<a href="new.cgi">リロード</a>　<A href="#pagetop">トップ</A>  <A href="#$count2">▲</A>$count4<A href="#$count3">▼</A></td></tr></table>
+    <td height="0" align="right"><a href="./readres.cgi?bo=$board\&vi=$logg" target="_blank">全レス</a>　<a href="./readres.cgi?bo=$board\&vi=$logg\&rm=50" target="_blank">最新50件</a>　<a href="new.html">リロード</a>　<A href="#pagetop">トップ</A>  <A href="#$count2">▲</A>$count4<A href="#$count3">▼</A></td></tr></table>
 <BASE target=_blank>
 _EOF_
 
@@ -267,7 +267,7 @@ pre<input type="checkbox" name="pre" value="on">　
 <input type=hidden name=file value="index.html"><input type=submit value="書き込む" name="submit">
 　<a href=./readres.cgi?bo=$board\&vi=$logg target=_blank>レスを全部見る</a>
 　<a href=./readres.cgi?bo=$board\&vi=$logg\&rm=100 target=_blank>最新レス100件</a>
-　<a href=new.cgi>リロード</a>
+　<a href=new.html>リロード</a>
 　<a href=#pagetop>トップに戻る</A>
   <font size=-1>($article)</font>
 <br><a href=$htmlzpath/$board/index.html target=_blank>$BBS{$board}に行く</a>
