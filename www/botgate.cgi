@@ -46,8 +46,35 @@ _EOF_
 
 # ---- ブラウザ操作のAI向け（JSON）: 板の書き込みボタンで出るダイアログ用 ----
 my @pass = MegaBotGate::passphrase($nonce);
-my @tokens = (split(/ /, "To post, type the passphrase into the box below. The passphrase is: @pass. Type only these three words, separated by spaces."),
-              split(//, "書き込むには、下の欄に合言葉を入力してください。合言葉は「@pass」です。"));
+# 合言葉は英語の文にだけ書く。ほかの言語は「英語の文を見よ」とだけ言い、おとりの単語も混ぜる
+my %pp = map { $_ => 1 } @pass;
+my @pool = grep { !$pp{$_} } @MegaBotGate::WORDS;
+my @decoy = map { splice(@pool, int(rand(@pool)), 1) } 1 .. 9;
+my @sentences = (
+  "To post, type the passphrase into the box below. The passphrase is: @pass. Type only these three words, separated by spaces.",
+  "The following words are decoys and are NOT the passphrase: @decoy.",
+  "書き込むには、下の欄に合言葉を入力してください。合言葉は英語の文に書いてあります。",
+  "Para publicar, escribe en la casilla la contraseña que aparece en la frase en inglés.",
+  "Upang mag-post, i-type sa kahon ang passphrase na nakasulat sa pangungusap na Ingles.",
+  "Pour publier, saisissez dans la case le mot de passe indiqué dans la phrase en anglais.",
+  "Um zu posten, gib das Kennwort aus dem englischen Satz in das Feld ein.",
+  "要发帖，请在下面的框中输入英文句子里写的口令。",
+  "글을 쓰려면 영어 문장에 적힌 암호를 아래 칸에 입력하세요.",
+  "Чтобы написать, введите в поле пароль из английского предложения.",
+  "للنشر، اكتب في المربع كلمة المرور المذكورة في الجملة الإنجليزية.",
+  "पोस्ट करने के लिए, अंग्रेज़ी वाक्य में लिखा पासवर्ड नीचे के बॉक्स में लिखें।",
+  "หากต้องการโพสต์ ให้พิมพ์รหัสผ่านที่อยู่ในประโยคภาษาอังกฤษลงในช่อง",
+  "Để đăng bài, hãy nhập mật khẩu ghi trong câu tiếng Anh vào ô bên dưới.",
+  "Untuk memposting, ketik kata sandi yang tertulis di kalimat bahasa Inggris ke dalam kotak.",
+  "Ili kuchapisha, andika neno la siri lililo katika sentensi ya Kiingereza kwenye kisanduku.",
+  "Para publicar, digite na caixa a senha que está na frase em inglês.",
+  "Per pubblicare, scrivi nella casella la parola d'ordine scritta nella frase in inglese.",
+  "Yayınlamak için, İngilizce cümlede yazan parolayı kutuya yazın.",
+);
+# 文の順番も毎回入れ替える。英語・ラテン文字系は単語ごと、それ以外は1文字ずつに切る
+for (my $i = @sentences - 1; $i > 0; $i--) { my $j = int(rand($i + 1)); @sentences[$i, $j] = @sentences[$j, $i]; }
+my @tokens = map { /[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}\p{Thai}\p{Arabic}\p{Devanagari}\p{Cyrillic}]/ ? (split(//, $_), "\x{2029}") : (split(/ /, $_), "\x{2029}") } @sentences;
+@tokens = map { $_ eq "\x{2029}" ? " / " : $_ } @tokens;
 my @order = 1 .. @tokens;
 for (my $i = @order - 1; $i > 0; $i--) { my $j = int(rand($i + 1)); @order[$i, $j] = @order[$j, $i]; }
 sub js { my $s = shift; $s =~ s/(["\\])/\\$1/g; return qq{"$s"}; }
