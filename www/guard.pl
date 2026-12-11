@@ -5,6 +5,16 @@ require './botgate.pl';
 package MegaGuard;
 my @PATHKEYS = qw(board bo toboard vi year month day time ST ED res userpass i br);
 sub deny { print "Status: 400 Bad Request\nContent-type: text/plain\n\nbad request\n"; exit; }
+# CSRF 対策: 別サイトから送られた POST を拒否する（Origin / Sec-Fetch-Site で判定）
+#   Origin が無い要求（curl などのボット）は通す。今のブラウザは別サイトからの POST に必ず Origin を付ける。
+if (($ENV{REQUEST_METHOD}||'') eq 'POST') {
+    my $host = $ENV{HTTP_HOST} || '';
+    my $origin = $ENV{HTTP_ORIGIN};
+    my $site = $ENV{HTTP_SEC_FETCH_SITE} || '';
+    if ((defined $origin && $origin ne "https://$host" && $origin ne "http://$host") || $site eq 'cross-site') {
+        print "Status: 403 Forbidden\nContent-type: text/plain\n\ncross-site request rejected\n"; exit;
+    }
+}
 our $post = '';
 if (($ENV{REQUEST_METHOD}||'') eq 'POST') {
     my $len = $ENV{CONTENT_LENGTH} || 0;
