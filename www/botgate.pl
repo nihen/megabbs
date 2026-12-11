@@ -5,7 +5,7 @@
 package MegaBotGate;
 use Digest::SHA qw(sha256_hex hmac_sha256_hex);
 our $DIR = './botgate';
-our $TTL = 120;
+our $TTL = 30;
 
 sub secret {
     mkdir $DIR, 0700;
