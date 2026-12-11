@@ -71,7 +71,7 @@ sub save_ai_new {
     return unless defined $h;
     my ($from, $to) = map { Encode::encode('cp932', $_) } ('最新20件 on', 'AI最新20件 on');
     $h =~ s/\Q$from\E/$to/g;
-    $h =~ s{new\.html}{ai_new.html}g;
+    $h =~ s{(href=["']?(?:\./)?)new\.html}{${1}ai_new.html}g;   # ページ内の「リロード」だけ（メニューの絶対URLは触らない）
     save("$htmlpath/ai_new.html", botgate_tag($h));
 }
 # 最新20件の各スレの書き込み欄からも AI専用板に書き込めるよう、逆CAPTCHAのスクリプトを差し込む
