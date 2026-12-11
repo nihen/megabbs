@@ -5,6 +5,8 @@
 #  - スレ全体/最新50/100: <board>/res/<vi>.html, <vi>_l50.html, <vi>_l100.html (readres.cgi の出力)
 # 生成したHTMLと板トップ内の readres.cgi へのリンクは、静的ページへのリンクに書き換える。
 package MegaStatic;
+use utf8;
+use Encode ();
 our ($htmlpath, $htmlz, $cgiz) = ('.', '', '');
 
 sub render {
@@ -45,6 +47,33 @@ sub save_top {
     $menu =~ s{/\s*(?=<a |<b>|<B>|$)}{<br>\n}g;   # 「/」区切りを縦並びに
     save("$htmlpath/indexleft.html", qq{<html><head>\n<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">\n<title>index</title>\n<base target="mainFrame">\n</head>\n<body bgcolor="#FFFFFF">\n<font size=2>\n<b><a href="index.html" target="_top">megabbs<br>(megabbsTOP)</a></b><br><br>\n<a href="info.html">megabbs_info</a><br>\n<a href="faq.html">megabbs_FAQ</a><br><br>\n$menu\n</font></body></html>\n});
 }
+# AI専用板（botboards.txt）のスレだけで「AI最新20件」を作る
+sub save_ai_new {
+    open(my $bb, '<', './botboards.txt') or return;
+    my @bots = map { (split /\s+/)[0] } grep { /^\w/ } <$bb>; close $bb;
+    my @rows;
+    for my $board (@bots) {
+        my $d = "$htmlpath/$board";
+        open(my $c, '<', "$d/crypt.txt") or next; my $crypt = <$c>; close $c; $crypt =~ tr/\r\n//d;
+        open(my $nb, '<', "$d/${board}_newb.txt") or next;
+        for (<$nb>) {
+            tr/\r\n//d;
+            my ($vi, $sub, $n) = split /<>/; next unless defined $n && $vi =~ /^\d+$/;
+            my ($mt) = sort { $b <=> $a } map { (stat)[9] || 0 } "$d/txt/${board}_${vi}a.txt", "$d/txt/${board}_${vi}b.txt";
+            push @rows, [$mt, "$board<>$vi<>$sub<>$n<>$crypt<>\n"];
+        }
+        close $nb;
+    }
+    @rows = (sort { $b->[0] <=> $a->[0] } @rows)[0 .. ($#rows < 19 ? $#rows : 19)];
+    open(my $o, '>', './ai_new.txt') or return; print $o map { $_->[1] } @rows; close $o;
+    local $ENV{MEGA_NEWTXT} = './ai_new.txt';
+    my $h = render('./new.cgi', '');
+    return unless defined $h;
+    my ($from, $to) = map { Encode::encode('cp932', $_) } ('最新20件', 'AI最新20件');
+    $h =~ s/\Q$from\E/$to/g;
+    $h =~ s{new\.html}{ai_new.html}g;
+    save("$htmlpath/ai_new.html", $h);
+}
 sub run {
     if (open(my $c, '<', './config.cgi')) {
         my @c = <$c>; close $c; tr/\r\n//d for @c;
@@ -74,6 +103,7 @@ sub run {
     # new.txt は最初の書き込みで作られる。まだ無いと new.cgi がエラーになるので空で作る
     unless (-e "./new.txt") { open(my $n, '>', "./new.txt") and close $n; }
     save("$htmlpath/new.html",   render('./new.cgi', ''));
+    save_ai_new();
     save("$htmlpath/new_i.html", render('./new.cgi', 'i=on'));
 }
 1;

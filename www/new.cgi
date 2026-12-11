@@ -159,7 +159,7 @@ _EOF_
 
 
 
-$lognewfile="$htmlpath/new.txt";
+$lognewfile=($ENV{MEGA_NEWTXT}=~/^\.\/ai_new\.txt$/ ? $ENV{MEGA_NEWTXT} : "$htmlpath/new.txt");
 open(LOG,$lognewfile) || &error("Open Error : $lognewfile","lock");
 while (<LOG>) {
 chomp;
