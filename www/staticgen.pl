@@ -37,12 +37,11 @@ sub relink_file {
     my $n = relink($h);
     save($path, $h) if $n ne $h;
 }
-# サイトのトップ（板一覧）。設定の body タグと boardmenu.txt から作る
+# 左フレームの板一覧（indext.html の左側）。boardmenu.txt から作る
 sub save_top {
-    open(my $c, '<', './config.cgi') or return; my @c = <$c>; close $c; tr/\r\n//d for @c;
-    my ($site, $sub, $body) = @c[0, 1, 23];
     open(my $m, '<', './boardmenu.txt') or return; local $/; my $menu = <$m>; close $m;
-    save("$htmlpath/index.html", qq{<html><head>\n<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">\n<meta name="viewport" content="width=device-width">\n<title>$site</title>\n</head>\n$body\n<center><h1>$site</h1>$sub</center>\n<TABLE align=center width="85%" BORDER="1"><TR><TD>\n$menu\n</TD></TR></TABLE>\n</body></html>\n});
+    $menu =~ s{/\s*(?=<a |<b>|<B>|$)}{<br>\n}g;   # 「/」区切りを縦並びに
+    save("$htmlpath/indexleft.html", qq{<html><head>\n<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">\n<title>index</title>\n<base target="mainFrame">\n</head>\n<body bgcolor="#FFFFFF">\n<font size=2>\n<b><a href="index.html" target="_top">megabbs<br>(megabbsTOP)</a></b><br><br>\n<a href="info.html">megabbs_info</a><br>\n<a href="faq.html">megabbs_FAQ</a><br><br>\n$menu\n</font></body></html>\n});
 }
 sub run {
     if (open(my $c, '<', './config.cgi')) {
@@ -70,6 +69,8 @@ sub run {
         relink_file($_) for grep { (stat)[9] > time - 300 } glob("$d/html/*.html");
     }
     save_top();
+    # new.txt は最初の書き込みで作られる。まだ無いと new.cgi がエラーになるので空で作る
+    unless (-e "./new.txt") { open(my $n, '>', "./new.txt") and close $n; }
     save("$htmlpath/new.html",   render('./new.cgi', ''));
     save("$htmlpath/new_i.html", render('./new.cgi', 'i=on'));
 }
