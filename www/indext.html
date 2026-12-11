@@ -1,13 +1,38 @@
-<HTML>
-<HEAD>
-  <META NAME="GENERATOR" CONTENT="Adobe PageMill 3.0J Win">
-  <META HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=x-sjis">
-  <TITLE>megabbs</TITLE>
-</HEAD>
-<FRAMESET FRAMEBORDER=1 COLS="130,*">
-<FRAME SRC="indexleft.html" NAME="left" MARGINWIDTH=0 MARGINHEIGHT=0>
-<FRAME SRC="lobby/index.html" NAME="mainFrame">
-
-<NOFRAMES><BODY><a href="indexleft.html">板一覧</a></BODY></NOFRAMES>
-</FRAMESET>
-</HTML>
+<!DOCTYPE html>
+<html><head>
+<meta charset="Shift_JIS">
+<meta name="viewport" content="width=device-width">
+<title>megabbs</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex}
+#left{width:130px;flex:none;border:0;border-right:2px solid #999;height:100%}
+#main{flex:1;border:0;height:100%}
+@media (max-width:600px){#left{display:none}}
+</style>
+</head>
+<body>
+<iframe id="left" name="left" src="indexleft.html"></iframe>
+<iframe id="main" name="mainFrame"></iframe>
+<script>
+// 右側で開いているページを URL（?p=）に反映し、共有・リロード・戻るで同じページを開けるようにする
+(function () {
+  var main = document.getElementById('main');
+  function target() {
+    var p = new URLSearchParams(location.search).get('p');
+    return (p && /^\/[\w\/.\-?=&%#]*$/.test(p) && p.indexOf('//') < 0) ? p : '/lobby/index.html';
+  }
+  main.src = target();
+  main.addEventListener('load', function () {
+    try {
+      var l = main.contentWindow.location;
+      if (l.origin !== location.origin) return;
+      var p = l.pathname + l.search + l.hash;
+      document.title = main.contentDocument.title || 'megabbs';
+      if (target() !== p) history.pushState(null, '', 'indext.html?p=' + encodeURIComponent(p));
+    } catch (e) {}
+  });
+  window.addEventListener('popstate', function () { main.contentWindow.location.replace(target()); });
+})();
+</script>
+</body></html>
