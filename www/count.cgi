@@ -1,4 +1,5 @@
 #!/usr/bin/perl
+require './guard.pl';
 #↑サーバーの設定に合わせてね
 
 #等幅でみてちょ（笑 (重要)

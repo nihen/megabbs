@@ -1,0 +1,26 @@
+# guard.pl - megabbs 補強用の入力ガード（2026年追加）
+# 各CGIの先頭で require する。ファイルパスに使われる引数を検査し、
+# パストラバーサル・open() へのコマンド注入・GET経由のXSSを入口で止める。
+package MegaGuard;
+my @PATHKEYS = qw(board bo toboard vi year month day time ST ED res userpass i br);
+sub deny { print "Status: 400 Bad Request\nContent-type: text/plain\n\nbad request\n"; exit; }
+my $post = '';
+if (($ENV{REQUEST_METHOD}||'') eq 'POST') {
+    my $len = $ENV{CONTENT_LENGTH} || 0;
+    deny() if $len > 2_000_000;
+    read(STDIN, $post, $len);
+    close STDIN; open(STDIN, '<', \$post);   # 後続CGIが従来どおり STDIN を読めるように戻す
+}
+for my $src (['get', $ENV{QUERY_STRING}||''], ['post', $post]) {
+    my ($kind, $buf) = @$src;
+    next if $kind eq 'post' && ($ENV{CONTENT_TYPE}||'') =~ m{multipart|octet-stream};
+    for my $pair (split /&/, $buf) {
+        my ($k, $v) = split /=/, $pair, 2;
+        for ($k, $v) { next unless defined; tr/+/ /; s/%([0-9a-fA-F]{2})/chr hex $1/eg; }
+        $v = '' unless defined $v;
+        deny() if grep { $_ eq $k } @PATHKEYS and $v !~ /^\w*$/;
+        deny() if $kind eq 'get' and $v =~ /[<>"'`]/;
+        deny() if $v =~ /\0/;
+    }
+}
+1;

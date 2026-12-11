@@ -1,4 +1,5 @@
 #!/usr/bin/perl
+require './guard.pl';
 #↑サーバーの設定に合わせてね
 
 #等幅でみてちょ（笑 (重要)
@@ -53,6 +54,7 @@ require './jcode.pl';
 
 
 $word=$FORM{word};
+$word=~s/&/&amp;/g;$word=~s/</&lt;/g;$word=~s/>/&gt;/g;$word=~s/"/&quot;/g;
 $board=$FORM{board};
 $word =~ s/(　|\s)/ /g;
 @word=split(/\s/,$word);
