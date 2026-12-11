@@ -85,7 +85,7 @@ read(STDIN, $buffer, $ENV{'CONTENT_LENGTH'});
 ##################################################
 sub oekaki{
 open(BOA,"./board/$FORM{board}.txt");
-($bbstitle,$oekaki)=(split(/<>/,<BOA>))[0,6];
+($bbstitle,$oekaki)=(split(/<>/,<BOA>))[0,4];
 close(BOA);
 if($oekaki eq "no"){&error("この板はお絵かき掲示板対応ではありません");}
 $time=time;
@@ -374,9 +374,17 @@ if($FORM{board} =~/\W/){&error("入力値が不正です");}
 if($FORM{time} =~/\D/){&error("入力値が不正です");}
 $time=time;
 open(BOA,"./board/$FORM{board}.txt");
-($oekaki)=(split(/<>/,<BOA>))[6];
+($oekaki)=(split(/<>/,<BOA>))[4];
 close(BOA);
-if($oekaki eq "no"){&error("この板はお絵かき掲示板対応ではありません");}
+if($oekaki ne "yes"){&error("この板はお絵かき掲示板対応ではありません");}
+# 2026年追加: 送信間隔（同じIPから20秒に1枚）と、投稿されていない画像の件数に上限を設ける
+if(time - $FORM{time} > 3600 || $FORM{time} > time + 60){&error("お絵かきの有効期限が切れました。描き直してください");}
+my @angs = glob("$htmlpath/$FORM{board}/*.ang");
+unlink(grep { time - (stat $_)[9] > 3600 } @angs);
+if(@angs > 200){&error("混雑しています。しばらくしてから送ってください");}
+my $ipf = "./lock/oekaki_" . join('_', ($ENV{REMOTE_ADDR} =~ /([0-9a-fA-F]+)/g)) . ".ip";
+if(-e $ipf && time - (stat $ipf)[9] < 20){&error("連続して送ることはできません。少し待ってください");}
+open(IPF,">$ipf"); close(IPF);
 
 #標準入力よりデータを読み込む
 binmode STDIN;
@@ -417,7 +425,7 @@ exit;
 ##################################################
 sub coment{
 open(BOA,"./board/$FORM{board}.txt");
-($bbstitle,$oekaki)=(split(/<>/,<BOA>))[0,6];
+($bbstitle,$oekaki)=(split(/<>/,<BOA>))[0,4];
 close(BOA);
 if($oekaki eq "no"){&error("この板はお絵かき掲示板対応ではありません");}
 if($FORM{board} =~/\W/){&error("入力値が不正です");}

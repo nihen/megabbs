@@ -11,8 +11,9 @@ our ($htmlpath, $htmlz, $cgiz) = ('.', '', '');
 
 sub render {
     my ($script, $qs) = @_;
-    local %ENV = (%ENV, REQUEST_METHOD => 'GET', QUERY_STRING => $qs, CONTENT_LENGTH => 0);
-    delete $ENV{HTTP_ACCEPT_ENCODING};
+    # 要求元の Cookie・ヘッダは共有ページに混ざらないよう渡さない
+    local %ENV = (PATH => '/usr/bin:/bin', REQUEST_METHOD => 'GET', QUERY_STRING => $qs, CONTENT_LENGTH => 0,
+                  ($ENV{MEGA_NEWTXT} ? (MEGA_NEWTXT => $ENV{MEGA_NEWTXT}) : ()));
     open(my $ph, '-|', $^X, $script) or return;
     local $/; my $out = <$ph>; close $ph;
     $out =~ s/\A.*?\r?\n\r?\n//s;               # CGIヘッダを落とす
@@ -84,6 +85,8 @@ sub botgate_tag {
     return $h;
 }
 sub run {
+    open(my $lk, '>', './lock/staticgen.lock') or open($lk, '>', './.staticgen.lock');
+    flock($lk, 2) if $lk;
     if (open(my $c, '<', './config.cgi')) {
         my @c = <$c>; close $c; tr/\r\n//d for @c;
         ($htmlpath, $htmlz, $cgiz) = ($c[35] || '.', $c[36], $c[37]);
@@ -93,9 +96,15 @@ sub run {
     close $b;
     for my $board (@boards) {
         my $d = "$htmlpath/$board";
+        my $src = (sort { $b <=> $a } map { (stat)[9] || 0 } "$d/${board}_newb.txt", "$d/txt", "./board/$board.txt", glob("$d/txt/*.txt"))[0];
+        next if -e "$d/subject.html" && (stat "$d/subject.html")[9] >= $src && -d "$d/res";
         save("$d/subject.html",    render('./readtitle.cgi', "bo=$board"));
         save("$d/subject_br.html", render('./readtitle.cgi', "bo=$board&br=on"));
         mkdir "$d/res", 0777;
+        for my $html (glob("$d/res/*.html")) {
+            my ($vi) = $html =~ m{/(\d+)(?:_l\d+)?\.html$} or next;
+            unlink $html unless -e "$d/txt/${board}_${vi}a.txt";
+        }
         for my $txt (glob("$d/txt/${board}_*a.txt")) {
             my ($vi) = $txt =~ /_(\d+)a\.txt$/ or next;
             my $out = "$d/res/$vi.html";

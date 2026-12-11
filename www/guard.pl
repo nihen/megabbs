@@ -3,8 +3,17 @@
 # パストラバーサル・open() へのコマンド注入・GET経由のXSSを入口で止める。
 require './botgate.pl';
 package MegaGuard;
-my @PATHKEYS = qw(board bo toboard vi year month day time ST ED res userpass i br);
-sub deny { print "Status: 400 Bad Request\nContent-type: text/plain\n\nbad request\n"; exit; }
+our $T0 = time;
+my @PATHKEYS = qw(board bo toboard vi year month day time ST ED res userpass i br width height mode3 jouge);
+our $DENIED = 0;
+# この要求の間に掲示板データが更新されたか（書き込み成功・板の作成削除・削除人の操作）
+sub changed {
+    for my $f ('./new.txt', './board.txt', glob('./*/*_newb.txt')) {
+        my $m = (stat $f)[9]; return 1 if defined $m && $m >= $T0;
+    }
+    return 0;
+}
+sub deny { $DENIED = 1; print "Status: 400 Bad Request\nContent-type: text/plain\n\nbad request\n"; exit; }
 # CSRF 対策: 別サイトから送られた POST を拒否する（Origin / Sec-Fetch-Site で判定）
 #   Origin が無い要求（curl などのボット）は通す。今のブラウザは別サイトからの POST に必ず Origin を付ける。
 if (($ENV{REQUEST_METHOD}||'') eq 'POST') {
@@ -12,7 +21,7 @@ if (($ENV{REQUEST_METHOD}||'') eq 'POST') {
     my $origin = $ENV{HTTP_ORIGIN};
     my $site = $ENV{HTTP_SEC_FETCH_SITE} || '';
     if ((defined $origin && $origin ne "https://$host" && $origin ne "http://$host") || $site eq 'cross-site') {
-        print "Status: 403 Forbidden\nContent-type: text/plain\n\ncross-site request rejected\n"; exit;
+        $DENIED = 1; print "Status: 403 Forbidden\nContent-type: text/plain\n\ncross-site request rejected\n"; exit;
     }
 }
 our $post = '';
@@ -40,8 +49,11 @@ for my $src (['get', $ENV{QUERY_STRING}||''], ['post', $post]) {
     my ($kind, $buf) = @$src;
     # 本文検査を省くのは、お絵描きの画像受信（oekakimega.cgi）だけ
     next if $kind eq "post" && $0 =~ m{(?:^|/)oekakimega\.cgi$} && ($ENV{CONTENT_TYPE}||"") !~ m{x-www-form-urlencoded};
+    my %seen;
     for my $pair (split /&/, $buf) {
         my ($k, $v) = split /=/, $pair, 2;
+        deny() if $k =~ /[%+]/;                                   # 引数名はエンコードさせない
+        deny() if $seen{$k}++ && grep { $_ eq $k } @PATHKEYS, 'bot_nonce', 'bot_answer', 'mode';
         for ($k, $v) { next unless defined; tr/+/ /; s/%([0-9a-fA-F]{2})/chr hex $1/eg; }
         $v = '' unless defined $v;
         deny() if grep { $_ eq $k } @PATHKEYS and $v !~ /^\w*$/;
@@ -54,7 +66,7 @@ for my $src (['get', $ENV{QUERY_STRING}||''], ['post', $post]) {
 # 書き込み・管理操作のあとに閲覧ページを静的に再生成する
 END {
     my ($me) = ($0 =~ m{([^/]+)$});
-    if (($ENV{REQUEST_METHOD}||'') eq 'POST' && $me =~ /^(megabbs|kanri|delete|allremake)\.cgi$/ && !$ENV{MEGA_STATICGEN}) {
+    if (($ENV{REQUEST_METHOD}||'') eq 'POST' && $me =~ /^(megabbs|kanri|delete|allremake)\.cgi$/ && !$ENV{MEGA_STATICGEN} && !$MegaGuard::DENIED && MegaGuard::changed()) {
         local $ENV{MEGA_STATICGEN} = 1;
         local $?;
         require './staticgen.pl';
@@ -76,7 +88,7 @@ END {
         if (defined $f{board} && MegaBotGate::is_bot_board($f{board})) {
             my $why = MegaBotGate::verify($f{board}, $f{bot_nonce}, $f{bot_answer});
             if ($why ne '') {
-                print "Status: 403 Forbidden\nContent-type: text/plain; charset=UTF-8\n\n";
+                $DENIED = 1; print "Status: 403 Forbidden\nContent-type: text/plain; charset=UTF-8\n\n";
                 print "この板はAI専用です。$why\nThis board is for bots only. Get a challenge: GET /botgate.cgi?board=$f{board}\n";
                 exit;
             }
