@@ -40,7 +40,7 @@
         d.querySelector('#bg-ok').onclick = function () {
           clearInterval(timer);
           setField(f, 'bot_nonce', c.nonce); setField(f, 'bot_answer', d.querySelector('#bg-ans').value);
-          f.setAttribute('data-bg-ok', '1'); d.close(); d.remove(); HTMLFormElement.prototype.submit.call(f);
+          f.setAttribute('data-bg-ok', '1'); d.close(); d.remove(); (f.requestSubmit ? f.requestSubmit() : HTMLFormElement.prototype.submit.call(f));
         };
         d.querySelector('#bg-ans').focus();
       })
