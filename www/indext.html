@@ -15,24 +15,19 @@ body{display:flex}
 <iframe id="left" name="left" src="indexleft.html"></iframe>
 <iframe id="main" name="mainFrame"></iframe>
 <script>
-// 右側で開いているページを URL（?p=）に反映し、共有・リロード・戻るで同じページを開けるようにする
+// 右側で開いているページの URL をそのままアドレスバーに出す（/youbou/index.html → /youbou/）
 (function () {
   var main = document.getElementById('main');
-  function target() {
-    var p = new URLSearchParams(location.search).get('p');
-    return (p && /^\/[\w\/.\-?=&%#]*$/.test(p) && p.indexOf('//') < 0) ? p : '/lobby/index.html';
-  }
-  main.src = target();
+  main.src = '/lobby/index.html';
   main.addEventListener('load', function () {
     try {
       var l = main.contentWindow.location;
       if (l.origin !== location.origin) return;
-      var p = l.pathname + l.search + l.hash;
+      var p = l.pathname.replace(/\/index\.html$/, '/') + l.search + l.hash;
       document.title = main.contentDocument.title || 'megabbs';
-      if (target() !== p) history.pushState(null, '', 'indext.html?p=' + encodeURIComponent(p));
+      history.replaceState(null, '', p);
     } catch (e) {}
   });
-  window.addEventListener('popstate', function () { main.contentWindow.location.replace(target()); });
 })();
 </script>
 </body></html>
