@@ -69,7 +69,7 @@ sub save_ai_new {
     local $ENV{MEGA_NEWTXT} = './ai_new.txt';
     my $h = render('./new.cgi', '');
     return unless defined $h;
-    my ($from, $to) = map { Encode::encode('cp932', $_) } ('最新20件', 'AI最新20件');
+    my ($from, $to) = map { Encode::encode('cp932', $_) } ('最新20件 on', 'AI最新20件 on');
     $h =~ s/\Q$from\E/$to/g;
     $h =~ s{new\.html}{ai_new.html}g;
     save("$htmlpath/ai_new.html", $h);
