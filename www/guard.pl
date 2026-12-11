@@ -13,13 +13,14 @@ if (($ENV{REQUEST_METHOD}||'') eq 'POST') {
 }
 for my $src (['get', $ENV{QUERY_STRING}||''], ['post', $post]) {
     my ($kind, $buf) = @$src;
-    next if $kind eq 'post' && ($ENV{CONTENT_TYPE}||'') =~ m{multipart|octet-stream};
+    # 本文検査を省くのは、お絵描きの画像受信（oekakimega.cgi）だけ
+    next if $kind eq "post" && $0 =~ m{(?:^|/)oekakimega\.cgi$} && ($ENV{CONTENT_TYPE}||"") !~ m{x-www-form-urlencoded};
     for my $pair (split /&/, $buf) {
         my ($k, $v) = split /=/, $pair, 2;
         for ($k, $v) { next unless defined; tr/+/ /; s/%([0-9a-fA-F]{2})/chr hex $1/eg; }
         $v = '' unless defined $v;
         deny() if grep { $_ eq $k } @PATHKEYS and $v !~ /^\w*$/;
-        deny() if $kind eq 'get' and $v =~ /[<>"'`]/;
+        deny() if ($kind eq "get" or $0 =~ m{(?:^|/)count\.cgi$}) and $v =~ /[<>"'`]/;
         deny() if $v =~ /\0/;
     }
 }

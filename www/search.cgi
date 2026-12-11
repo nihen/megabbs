@@ -54,7 +54,8 @@ require './jcode.pl';
 
 
 $word=$FORM{word};
-$word=~s/&/&amp;/g;$word=~s/</&lt;/g;$word=~s/>/&gt;/g;$word=~s/"/&quot;/g;
+# keep & as-is (stored logs escape only < > ")
+$word=~s/</&lt;/g;$word=~s/>/&gt;/g;$word=~s/"/&quot;/g;
 $board=$FORM{board};
 $word =~ s/(Å@|\s)/ /g;
 @word=split(/\s/,$word);
@@ -101,9 +102,9 @@ $no++;
 chomp($mail);
 if($mail){$name="<a href=\"mailto:$mail\">$name<\/a>";}
 foreach $wor (@word){
-$com=~s/$wor/<font color=red>$wor<\/font>/g;
-$name=~s/$wor/<font color=red>$wor<\/font>/g;
-$title2=~s/$wor/<font color=red>$wor<\/font>/g;
+$com=~s/\Q$wor\E/<font color=red>$wor<\/font>/g;
+$name=~s/\Q$wor\E/<font color=red>$wor<\/font>/g;
+$title2=~s/\Q$wor\E/<font color=red>$wor<\/font>/g;
 }
 print <<"_EOF_";
 <a href="$cgizpath/readres.cgi\?bo=$board&vi=$res&res=1" target="_blank">$no</a>ÅF  <b><a href="$cgizpath/readres.cgi\?bo=$board&vi=$res&res=1&fi=no">$title</a></b><br>
@@ -133,9 +134,9 @@ $no++;
 chomp($mail);
 if($mail){$name="<a href=\"mailto:$mail\">$name<\/a>";}
 foreach $wor (@word){
-$com=~s/$wor/<font color=red>$wor<\/font>/g;
-$name=~s/$wor/<font color=red>$wor<\/font>/g;
-$title2=~s/$wor/<font color=red>$wor<\/font>/g;
+$com=~s/\Q$wor\E/<font color=red>$wor<\/font>/g;
+$name=~s/\Q$wor\E/<font color=red>$wor<\/font>/g;
+$title2=~s/\Q$wor\E/<font color=red>$wor<\/font>/g;
 }
 print <<"_EOF_";
 <a href="$cgizpath/readres.cgi\?bo=$board&vi=$res&res=$count3&fi=no" target="_blank">$no</a>ÅF  <b><a href="$cgizpath/readres.cgi\?bo=$board&vi=$res&res=$count3&fi=no">$title</a></b><br>
