@@ -1,0 +1,195 @@
+<font size=-1>
+<a href="http://www.megabbs.com/">トップ</a>/<BR>
+<b>【最新20件】<BR></b>
+<a href="http://www.megabbs.com/cgi-bin/new.cgi">最新20件 on megabbs</a>/
+<a href="http://www.nihen.com/megabbs/new.cgi">最新20件 on nihen</a>/
+<br>
+<b>【特別企画】</b>
+<a href="http://www.megabbs.com/orozco/index.html">オカルト</a>/
+<a href="http://www.megabbs.com/pr/index.html">宣伝・PR</a>/
+<a href="http://www.megabbs.com/udemusi/index.html">ウデムシ</a>/
+<B>【雑談系】</B>
+<a href="http://www.megabbs.com/cgi-bin/new.cgi">井戸端ロビー</a>/
+<a href="http://www.nihen.com/megabbs/lobby/index.html">広場</a>/
+<a href="http://www.megabbs.com/raun/index.html">ラウンジ</a>/
+<a href="http://www.megabbs.com/beginer/index.html">初心者・質問</a>/
+<a href="http://www.megabbs.com/nayami/index.html">悩み相談</a>/
+<B>【お絵かき系】</B>
+<font color=red>New!</font><a href="http://www.megabbs.com/freeoekaki/index.html">一般お絵かき</a>/
+<font color=red>New!</font><a href="http://www.megabbs.com/huusi/index.html">風刺@お絵かき</a>/
+<font color=red>New!</font><a href="http://www.megabbs.com/eroekaki/index.html">エロお絵かき</a>/
+<B>【顔文字系】</B>
+<a href="http://www.megabbs.com/kaomoji/index.html">顔文字</a>/
+<a href="http://www.megabbs.com/mona/index.html">モナー</a>/
+<a href="http://www.megabbs.com/gikoneko/index.html">ギコ猫</a>/
+<a href="http://www.megabbs.com/hikky/index.html">ヒッキー</a>/
+<B>【政治経済】</b>
+<a href="http://www.megabbs.com/seiji/index.html">政治</a>/
+<a href="http://www.megabbs.com/kyousan/index.html">共産趣味板</a>/
+<a href="http://www.megabbs.com/keizai/index.html">経済</a>/
+<a href="http://www.megabbs.com/stock/index.html">株</a>/
+<a href="http://www.megabbs.com/gunji/index.html">軍事</a>/
+<B>【事件系】</B>
+<a href="http://www.megabbs.com/news/index.html">ニュース議論</a>/
+<a href="http://www.megabbs.com/hanzai/index.html">犯罪・告発</a>/
+<a href="http://www.megabbs.com/douwa/index.html">同和問題</a>/
+<a href="http://www.megabbs.com/hikky2/index.html">ひきこもり議論</a>/
+<b>【宗教系】</b>
+<a href="http://www.megabbs.com/shuukyou/index.html">宗教</a>/
+<b>【学術系】</b>
+<a href="http://www.megabbs.com/seisinbunseki/index.html" >精神分析</a>/
+<B>【理系】</B>
+<a href="http://www.megabbs.com/rikeilobby/index.html" >理系ロビー</a>/
+<b>【文系】</b>
+<a href="http://www.megabbs.com/bungaku/index.html">文学</a>/
+<a href="http://www.megabbs.com/book/index.html" >書籍一般</a>/
+<a href="http://www.megabbs.com/history/index.html">歴史</a>/
+<B>【芸能系】</B>
+<a href="http://www.megabbs.com/geinou2/index.html">芸能</a>/
+<a href="http://www.nihen.com/megabbs/geinou/index.html">ジュニアアイドル</a>/
+<a href="http://www.megabbs.com/jani/index.html">ジャニーズ</a>/
+<a href="http://www.nihen.com/megabbs/janijr/index.html">ジャニーズJr</a>/
+<B>【芸能人系】</B>
+<a href="http://www.megabbs.com/musume/index.html">モーニング娘。</a>/
+<a href="http://www.megabbs.com/ronbu/index.html" >ロンブー</a>/
+<a href="http://www.megabbs.com/downtown/index.html" >ダウンタウン</a>/
+<b>【マスコミ系】</b>
+<a href="http://www.megabbs.com/koukoku/index.html">広告</a>/
+<B>【音楽系】</B>
+<a href="http://www.megabbs.com/music/index.html">音楽</a>/
+<a href="http://www.megabbs.com/jpop/index.html">邦楽</a>/
+<a href="http://www.megabbs.com/yougaku/index.html">洋楽</a>/
+<a href="http://www.megabbs.com/sakkyoku/index.html">作曲・作詞</a>/
+<a href="http://www.megabbs.com/amaban/index.html">アマチュア音楽</a>/
+<a href="http://www.megabbs.com/midi/index.html" >MIDI</a>/
+<B>【娯楽系】</B>
+<a href="http://www.megabbs.com/owarai/index.html">お笑い</a>/
+<a href="http://www.megabbs.com/tv/index.html">TV・映画</a>/
+<b>【ゲーム系】</b>
+<a href="http://www.megabbs.com/kateigame/index.html">家庭用ゲーム</a>/
+<a href="http://www.megabbs.com/xbox/index.html">X-BOX</a>/
+<a href="http://www.megabbs.com/doricas/index.html" >ドリームキャスト</a>/
+<a href="http://www.megabbs.com/pcgame/index.html">PCゲーム</a>/
+<a href="http://www.megabbs.com/otogame/index.html">音Game</a>/
+<a href="http://www.megabbs.com/igo/index.html">囲碁・将棋</a>/
+<a href="http://www.megabbs.com/sega/index.html" >セガ</a>/
+<a href="http://www.nihen.com/megabbs/ff9/index.html">FF9</a>/
+<B>【アニメ・漫画系】</B>
+<a href="http://www.megabbs.com/anime/index.html">アニメ</a>/
+<a href="http://www.megabbs.com/manga/index.html">漫画</a>/
+<a href="http://www.megabbs.com/seiyu/index.html">声優</a>/
+<a href="http://www.megabbs.com/DORA/index.html">ドラえもん</a>/
+<a href="http://www.megabbs.com/cc/index.html">ＣＣさくら</a>/
+<a href="http://www.megabbs.com/nelf/index.html" >ネルフ</a>/
+<a href="http://www.megabbs.com/go-sen/index.html" >ゴーマニズム宣言</a>/
+<a href="http://www.megabbs.com/howkos/index.html">コスプレノウハウ</a>/
+<a href="http://www.megabbs.com/figia/index.html">フィギュア</a>/
+<B>【趣味系】</B>
+<a href="http://www.megabbs.com/satuei/index.html">撮影技術</a>/
+<a href="http://www.megabbs.com/camera/index.html">カメラ機材</a>/
+<a href="http://www.megabbs.com/hasiriya/index.html">走り屋</a>/
+<a href="http://www.megabbs.com/byke/index.html">バイク</a>/
+<a href="http://www.megabbs.com/tetudou/index.html">鉄道</a>/
+<B>【機械系】</B>
+<a href="http://www.megabbs.com/kikai/index.html">機械</a>/
+<b>【仕事系】</b>
+<a href="http://www.megabbs.com/koumuin/index.html">公務員</a>/
+<a href="http://www.megabbs.com/clinic/index.html" >病院</a>/
+<a href="http://www.megabbs.com/shuushoku/index.html">就職</a>/
+<a href="http://www.megabbs.com/mushoku/index.html">無職</a>/
+<a href="http://www.megabbs.com/dame/index.html">ダメ人間</a>/
+<a href="http://www.megabbs.com/akusarari/index.html" >不良社員</a>/
+<B>【生活系】</B>
+<a href="http://www.megabbs.com/kisetu/index.html">季節ネタ</a>/
+<a href="http://www.megabbs.com/katei/index.html">家庭</a>/
+<a href="http://www.megabbs.com/SingleBoy/index.html">独身男性</a>/
+<a href="http://www.megabbs.com/tamahiyo/index.html">たまひよ</a>/
+<a href="http://www.megabbs.com/fashon/index.html">ファッション</a>/
+<a href="http://www.megabbs.com/LOVE/index.html">恋愛。</a>/
+<a href="http://www.megabbs.com/drink/index.html">ドリンク</a>/
+<font color=red>New!</font> <a href="http://www.megabbs.com/sake/index.html">飲酒</a>/
+<a href="http://www.megabbs.com/ryouri/index.html">料理・グルメ</a>/
+<a href="http://www.megabbs.com/okasi/index.html" >お菓子</a>/
+<a href="http://www.megabbs.com/koutuu/index.html">運輸、交通</a>/
+<font color=red>New!</font> <a href="http://www.megabbs.com/pet/index.html">ペット</a>/
+<B>【精神系】</B>
+<a href="http://www.megabbs.com/kokoro/index.html" >心の病</a>/
+<B>【地域系】</B>
+<a href="http://www.megabbs.com/touhoku/index.html">北海道・東北</a>/
+<a href="http://www.megabbs.com/kantou/index.html">関東</a>/
+<a href="http://www.megabbs.com/chuubu/index.html">中部</a>/
+<a href="http://www.megabbs.com/kinki/index.html">近畿</a>/
+<a href="http://www.megabbs.com/sikoku/index.html">中国・四国</a>/
+<a href="http://www.megabbs.com/kyuushuu/index.html">九州・沖縄</a>/
+<a href="http://www.megabbs.com/europa/index.html">ヨーロッパ</a>/
+<a href="http://www.megabbs.com/america/index.html">アメリカ</a>/
+<B>【スポーツ系】</B>
+<a href="http://www.megabbs.com/sports/index.html">スポーツ全般</a>/
+<a href="http://www.megabbs.com/proresu/index.html">プロレス</a>/
+<a href="http://www.megabbs.com/baseball/index.html">野球</a>/
+<a href="http://www.megabbs.com/hansin/index.html" >阪神</a>/
+<a href="http://www.megabbs.com/soccer/index.html">サッカー</a>/
+<a href="http://www.megabbs.com/Baley/index.html">バレーボール</a>/
+<a href="http://www.megabbs.com/infohands/index.html">infohands</a>/
+<B>【ギャンブル系】</B>
+<a href="http://www.megabbs.com/gyanburu/index.html">ギャンブル</a>/
+<a href="http://www.megabbs.com/mj/index.html">麻雀</a>/
+<a href="http://www.megabbs.com/keiba/index.html">競馬</a>/
+<B>【パソコン系】</B>
+<a href="http://www.megabbs.com/linux/index.html">LINUX</a>/
+<a href="http://www.megabbs.com/mac/index.html">MAC</a>/
+<a href="http://www.megabbs.com/win/index.html">WINDOWS</a>/
+<a href="http://www.megabbs.com/pc98/index.html">PC98</a>/
+<a href="http://www.megabbs.com/jisakupc/index.html" >自作PC</a>/
+<a href="http://www.megabbs.com/c/index.html" >C/C++</a>/
+<a href="http://www.megabbs.com/script/index.html">Perl/CGI</a>/
+<B>【ネット系】</B>
+<a href="http://www.megabbs.com/2ch/index.html">2ch</a>/
+<a href="http://www.megabbs.com/amezo/index.html">あめぞう</a>/
+<a href="http://www.megabbs.com/ug/index.html">UG</a>/
+<a href="http://www.megabbs.com/odigo/index.html" >オディゴ</a>/
+<B>【学歴系】</B>
+<a href="http://www.nihen.com/megabbs/gakureki/index.html">学歴</a>/
+<a href="http://www.megabbs.com/chutai/index.html">中退・大検</a>/
+<a href="http://www.megabbs.com/ouin/index.html" >桜蔭様</a>/
+<a href="http://www.megabbs.com/daigakusei/index.html" >大学生</a>/
+<a href="http://www.megabbs.com/sikaku/index.html">資格、試験</a>/
+<B>【馴れ合い系】</B>
+<a href="http://www.megabbs.com/nikky/index.html">日記・nikky</a>/
+<a href="http://www.megabbs.com/shoukai/index.html">自己紹介</a>/
+<a href="http://www.megabbs.com/off/index.html">オフ会</a>/
+<a href="http://www.megabbs.com/kotei/index.html">固定ネタ</a>/
+<B>【固定系】</B>
+<a href="http://www.megabbs.com/ayumi/index.html">あゆみ</a>/
+<a href="http://www.megabbs.com/master/index.html" >マスター</a>/
+<a href="http://www.megabbs.com/kal/index.html" >カルボナーラ</a>/
+<B>【エロ系】</B>
+<a href="http://www.megabbs.com/ero/index.html">エロなんでもあり</a>/
+<a href="http://www.megabbs.com/erov/index.html">AV・エロビデオ</a>/
+<a href="http://www.megabbs.com/douga/index.html">動画</a>/
+<a href="http://www.megabbs.com/eroge/index.html">エロゲー</a>/
+<B>【megabbs系】</B>
+<a href="http://www.megabbs.com/hihanyoubou/index.html" >megabbs批判要望</a>/
+<a href="http://www.megabbs.com/youbou/index.html">板希望</a>/
+<a href="http://www.megabbs.com/irai/index.html">削除依頼</a>/
+<a href="http://www.nihen.com/megabbs/gomi/index.html">ゴミ箱(nihen.com)</a>/
+<a href="http://www.megabbs.com/gomi/index.html">ゴミ箱(megabbs.com)</a>/
+<a href="http://www.megabbs.com/haihu/index.html">MegaBBS,CGI配布サポート</a>/
+<B>【その他】</B>
+<a href="http://www.megabbs.com/chubou/index.html">厨房・テスト</a>/
+<a href="http://www.megabbs.com/zange/index.html">懺悔</a>/
+<a href="http://www.megabbs.com/uranai/index.html">占い</a>/
+<a href="http://www.megabbs.com/char/index.html">シャア専用</a>/
+<a href="http://www.megabbs.com/boylove/index.html" >少年愛</a>/
+<a href="http://www.megabbs.com/Baby/index.html">こども大好き</a>/
+<a href="http://www.megabbs.com/homo/index.html">ザ・ホモ</a>/
+<a href="http://www.megabbs.com/newworld/index.html">未来</a>/
+<br>
+<b>【新規候補板】</b>
+<a href="http://www.megabbs.com/shukujo/index.html">淑女</a>/
+<a href="http://www.megabbs.com/testpaint/index.html">初心者お絵描き</a>/
+<a href="http://www.megabbs.com/china/index.html" >中国・韓国・北朝鮮問題
+</a>/
+<a href="http://www.megabbs.com/talent/index.html">俳優･女優</a>/
+<a href="http://www.megabbs.com/smoking/index.html">煙草</a>/
+</font>

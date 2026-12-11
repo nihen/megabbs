@@ -1,0 +1,847 @@
+<html>
+<head>
+                                                        
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>PaintChatBBS</title>
+  
+</head>
+<body bgcolor="#ccccff" text="#505078" link="#ff0000" vlink="#800080" alink="#ff00ff">
+<script language="JavaScript">
+<!--
+function showApplet(str,x,y){  //ウインドウの大きさを調べる
+winx=(screen.availWidth/10)*9;
+if(winx==0)winx=720;
+winy=(screen.availHeight/10)*9;
+if(winy==0)winy=500;  //ウインドウの作成と表示
+subwin=window.open("",
+"PaintChatEasy","width=100,height=100,menubar=0,location=0,directoryis=0,statue=0,scrollbars=1,alwaysRaised=1,resizable=1");  //ウインドウのサイズ等の調整
+subwin.moveTo(0,0);
+subwin.resizeTo(winx,winy);
+subwin.focus();
+subwin.opener.blur();  //ドキュメントの書き込み
+subwin.document.write(
+"<html>\r\n<head><title>CGIではなく、この方法でアプレットを表示させた場合、読み込み時間短縮,サブウインドウが使用出来る等色々利点があります。</title></head>\r\n<body>\r\n"+
+"<applet archive=\"PaintBBS.jar\" code=\"pbbs.PaintBBS.class\" width="+(x+100)+" height="+(y+120)+">\r\n"+
+"<param name=image_width value="+x+">\r\n"+
+"<param name=image_height value="+y+">\r\n"+
+"<param name=undo value=30>\r\n<param name=undo_in_mg value=10>\r\n"+
+str+
+"\r\n</applet></body></html>"); 
+subwin.document.close();
+}
+ -->
+</script>
+<div align="Left">
+<table border="1" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td><font color="#804040">Ｍｅｎｕ</font><br>
+      <ol type="1" start="1">
+        <li><a href="#about" target="_self">PaintBBSとは？</a><font color="#000000"><strong><br>
+ what's PaintBBS?(Japanese)<br>
+          </strong></font> &nbsp;&nbsp; <br>
+        </li>
+        <li><a href="#play" target="_self">使い方</a><font color="#000000"><strong>
+ (Japanese)</strong></font><br>
+          <br>
+        </li>
+        <li><a href="#setup" target="_self">Webに設置する方法（pooCGI           andaotamaCGI）</a><font color="#000000"><strong><br>
+                setup on thewebpage</strong></font><br>
+          <br>
+        </li>
+        <li><a href="#cutsomize" target="_self">カスタマイズ</a><font color="#000000"><strong><br>
+ customize</strong></font><br>
+          <br>
+        </li>
+        <li><a href="#qa" target="_self">確認されている問題点とその解決方法</a><font color="#000000"><strong><br>
+trouble shooting(Japanese)<br>
+          <br>
+          </strong></font></li>
+        <li><a href="#creater" target="_self">CGI作者の方への情報</a><font color="#000000"><strong><br>
+to cgi creater</strong></font><br>
+        </li>
+      </ol>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<font color="#804040"><br>
+</font>
+<div align="Left">
+<table border="1" cellpadding="6" cellspacing="0" bordercolor="#505078" bordercolordark="#505078" bordercolorlight="#505078">
+  <tbody>
+    <tr>
+      <td valign="Top">著作権者名<br>
+      <font color="#000000">Copyright</font></td>
+      <td valign="Top">(c)2000-2001 しぃちゃん<br>
+      <font color="#000000">(c)2000-2001 shi-cyan<br>
+      <br>
+      </font></td>
+    </tr>
+    <tr>
+      <td valign="Top">ソフトウウェア名<br>
+      <font color="#000000">Softwere name</font></td>
+      <td valign="Top">お絵かきしぃ掲示板PaintBBS<br>
+      <font color="#000000">Oekaki shi-BBS PaintBBS<br>
+      <br>
+      </font></td>
+    </tr>
+    <tr>
+      <td valign="Top">動作環境<br>
+      <font color="#000000">System requirements</font><br>
+      </td>
+      <td valign="Top">Java1.*が使うことの出来るブラウザ（IEやネットスケープ等）<br>
+Macでも当然使用可能ですが、古いネットスケープをご利用の方は<br>
+上手く動作しない可能性もあります。この場合最新のブラウザとMRJという<br>
+Java仮想マシンをインストールして下さい。<br>
+      <br>
+IEの方が融通が利きますのでNetscapeにあわせて作成されています。<br>
+IE5以降は必ず動きます。NetScape4.7以降も大丈夫です。<br>
+Macの方はプラグインで動くブラウザを使用して下さい(IEやネスケの最新版等)<br>
+ &nbsp; &nbsp; &nbsp; <font color="#000000">run platform of Java(IE or netscape
+or etcbrowsers)<br>
+      <br>
+      </font></td>
+    </tr>
+    <tr>
+      <td valign="Top">バージョン<br>
+      <font color="#000000">Version</font></td>
+      <td valign="Top">1.43<br>
+      <br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="Top">ファイル内容<br>
+        (アップデート版のみ)<br>
+      <font color="#000000">Into archive<br>
+        (Update files only)</font></td>
+      <td valign="Top">PainttBBS.jar アプレットです。<br>
+ oekaki.html　公開用HTMLです。<br>
+ Readme_Shicyan.html　このドキュメントです。<br>
+      <font color="#000000"><br>
+PaintBBS.jar Applet file<br>
+oekaki.html &nbsp; HTML for Applet<br>
+ Readme_Shicyan.html　document of this self</font><br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="Top">使用許諾について<br>
+      <font color="#000000">Use permission</font></td>
+      <td valign="Top">このアプレットはフリーソフトです。<br>
+        個人、商用目的に関わらず自由にお使い下さい。<br>
+        商用での使用時、どのような損失も作者は関知しない事にご注意下さい。<br>
+      <br>
+        CGIが同梱されている場合、そちらの仕様許諾に関しては<br>
+      <a href="readme.txt" target="_self">CGI作者のヘルプ</a>をご覧下さい。<br>
+      <font color="#000000">this program is free soft.<br>
+      </font></td>
+    </tr>
+    <tr>
+      <td valign="Top"><a name="haifu">配布、改変条件</a><br>
+      <font color="#000000">Distribution and<br>
+        modification condition</font><br>
+      </td>
+      <td valign="Top">改造、作成したCGI,HTML等を付け加えたアーカイブの配布を許可します。<br>
+        ただしReadMe_Shicyan.htmlを変更したり、外さないようにして下さい。<br>
+        アプレットの一部、若しくは全てのコードの改造、再利用は不許可とします。<br>
+      <font color="#000000">The distribution of the archive        whichadds
+CGI and HTML,and more.<br>
+        which are remodeled, and made is permitted. <br>
+        However, please don't change or remove ReadMe_Shicyan.html</font><br>
+      <br>
+      </td>
+    </tr>
+    <tr>
+      <td valign="Top">保証／免責<br>
+      <font color="#000000">Use permission</font></td>
+      <td valign="Top">このソフトに対して何らかの保証を求めることは出来ません。<br>
+        使用する場合はすべて個人の責任において御利用下さい。<br>
+        万が一何らかの損失が出たとしても作者に責任は無い物とします。<br>
+      <font color="#000000">Those who manufacture it make it to       the
+thing not concerned at all. <br>
+        It is not responsible for the author. <br>
+      <br>
+      </font></td>
+    </tr>
+    <tr>
+      <td valign="Top">連絡先<br>
+      <font color="#000000">contact to shi-cyan</font></td>
+      <td valign="Top">メールかホームページの掲示板へお願いします。<br>
+        質問は出来る限り質問専用掲示板にてお願いします。<br>
+      <br>
+        CGIに関する質問は受け付けておりません。(アプレットに関することならOKです)<br>
+      <font color="#000000">attention, shi-cyan is so poor in English.--;;;</font><br>
+      <br>
+      <br>
+        E-Mail <a href="mailto:shirato@po.harenet.ne.jp">shirato@po.harenet.ne.jp</a><br>
+ HomePage <a href="http://www1.harenet.ne.jp/~shirato/" target="_self">http://www1.harenet.ne.jp/~shirato/</a><br>
+DownloadPage <a href="http://hp.vector.co.jp/authors/VA016309/pbbs.html">
+http://hp.vector.co.jp/authors/VA016309/pbbs.html</a><br>
+      <br>
+        質問掲示板supportBBS <br>
+      <a href="http://www1.harenet.ne.jp/cgi-bin/cgiwrap/shirato/Child_Tree/cbbs.cgi" target="top">
+http://www1.harenet.ne.jp/cgi-bin/cgiwrap/shirato/Child_Tree/cbbs.cgi</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+　<br>
+<font color="#804040" size="4">1 </font><a name="about"><font color="#804040" size="4">
+PaintBBSとは？</font></a><br>
+<br>
+PaintBBSとは絵を描く機能を持ち、CGIに画像データを送信する<br>
+事が出来るアプレットの名前です。（CGIは別の名前が付いている場合があります）<br>
+またデータはpooさんのCGIと互換性がありますのでアプレットとoekaki.html（に相当するHTML）を<br>
+置き換えるだけで継続利用が可能です。また共存も容易に出来ます。<br>
+<br>
+掲示板の部分は他の方が作成したものを使用します。<br>
+PaintBBSはCGIを含めて公開する事を認めていますので、アーカイブ内に<br>
+pooCGI互換CGIが入っている場合もあります。<br>
+<br>
+ダウンロードページ内にあるフルパッケージ版は藍珠CGIが付属されている物で<br>
+バージョンアップをしたい方や、藍珠CGI以外のpoo互換CGIを使用する場合は<br>
+アップデート版をDLする事をお勧めします。<br>
+<br>
+<br>
+PaintBBSは次の事を基本的に念頭に置き作成されています。<br>
+<ol type="1" start="1">
+  <li>初心者にやさしく、上級者もある程度満足する機能。<br>
+    <br>
+  </li>
+  <li>短時間でそれなりの絵を作成することが出来るインターフェース。<br>
+ 掲示板と言う性質上、時間に対する効率がとても重要だと考えた為です。<br>
+    <br>
+  </li>
+  <li>高速な処理速度。<br>
+    <br>
+  </li>
+  <li>既存のお絵かき掲示板環境を継続利用、もしくは共存が可能な形態。<br>
+ 共存,設置に関するご質問はCGIの作者にお願いします。<br>
+    <br>
+  </li>
+  <li>PaintChatとの互換性。<br>
+描写機能とインターフェース部分をPaintChatと共有する事により<br>
+開発を容易にしています。また利点も数多くあります。<br>
+    <br>
+  </li>
+  <li>全てのプラットフォームでの動作<br>
+Windowと性質上、Macの利用者がとても多いのでWindowsとMacは最低減完全サポートします。<br>
+ネットスケープでの利用も可能です。<br>
+(Macの場合MRJがインストールされている事が必要です。Apple社のHP上に置かれています。)<br>
+    <br>
+  </li>
+  <li>日本語以外に最低限英語のサポート。自動的に使用言語は選択されますので通常気にする必要はありません。<br>
+  </li>
+</ol>
+<br>
+また機能的な特徴としてアンドゥの回数がデフォルトで90回超（！）。<br>
+上手く設定することにより200回くらいまではストレスなしに使える筈です。<br>
+恐らくこれは業界初ですので、機能的な特徴としてあげられると思います。<br>
+全体的にかなり描写速度が速いと言うのも特徴の一つです。<br>
+基本的に描写部分は過酷な環境である絵チャットの為に開発されたものであり<br>
+安定性、メモリ消費量、速度等かなり洗練された物である筈です。<br>
+<br>
+もちろんキャンバスの大きさに処理速度が左右されることもありません。<br>
+たとえば<a href="#big" name="big" target="_self" onclick="showApplet(null,800,600)">
+ こんな風に</a>。<br>
+BBSとしては大きなキャンバスですがPaintChatはこのサンプルの倍はあるキャンバスを<br>
+使って使用している方も多数います。ただしアンドゥのメモリ消費量はキャンバスの大きさに<br>
+大きく左右される為、巨大なキャンバスを利用したい場合は<br>
+アンドゥの回数は余り多めに設定しない方がいいかもしれません。<br>
+<br>
+<br>
+掲示板部分は製作していませんが、これはどちらかと言うと利点の方が大きいです。<br>
+まずしぃちゃんはお絵かきの部分だけに専念出来ますし、ＣＧＩ作者はお絵かきは気にする事無く<br>
+作成出来、結果クオリティーの高い物に仕上がる筈です。<br>
+またＣＧＩ作者は比較的多いですので為選択肢が増えます。<br>
+<br>
+日本語環境以外の利用者は自動的に英語モードに移行するようになりました。<br>
+これによりPaintBBSに関しては日本語モードの設定をする必要はありません。<br>
+<br>
+<font color="#804040" size="4">2 </font><font color="#804040"><a name="play">
+使い方</a></font><br>
+<br>
+<table cellpadding="2" cellspacing="2" border="0">
+  <tbody>
+    <tr valign="Top">
+      <td valign="Top"><font color="#006600">基本の動作(恐らくこれだけは覚えておいた方が良い機能)</font><br>
+      <small><font color="#509078">&lt;基本&gt;</font></small><small><br>
+      </small><small>PaintBBSでは一回の右クリック,ctrl+クリック,alt+クリックは同じ動作をします。</small><small><br>
+      </small><small>基本的に操作はクリックか右クリックで動作が完了します。(ベジエやコピー使用時を除く)</small><small><br>
+      </small><small><font color="#509078"><br>
+&lt;ツールバー&gt;</font></small><small><br>
+      </small><small>ツールバーの殆どのボタンは複数回クリックして機能を切り替える事が出来ます。</small><small><br>
+      </small><small>右クリックで逆周り。パレットの色,マスクの色,一字保存ツールに現在の状態を登録は全て右クリックです。</small><small><br>
+      </small><small>逆にクリックでパレットの色と一時保存ツールに保存しておいた状態を取り出せます。</small><small><br>
+      </small><small><br>
+      </small><small><font color="#509078">&lt;キャンバス部分&gt;</font></small><small><br>
+      </small><small>右クリックで色をスポイトします</small><small><br>
+      </small><small>ベジエやコピー等の処理の途中で右クリックを押すとリセットします。</small><br>
+      <font color="#509078"><br>
+      <font color="#006600">特殊動作(使う必要は無いが慣れれば便利な機能)</font><br>
+      <small>&lt;キャンバス部分&gt;</small><small><br>
+      </small></font><small>値を変更するバーはドラッグ時バーの外に出した場合変化が緩やかになりますので</small><small><br>
+      </small><small>それを利用して細かく変更する事が出来ます。</small><small><br>
+      </small><small>Shift+クリックで色をデフォルトの状態に戻します。</small><small><br>
+      </small><small><br>
+      </small><font color="#509078"><small>&lt;キーボードのショートカット&gt;</small><small><br>
+      </small></font><small>+で拡大-で縮小。 </small><small><br>
+      </small><small>Ctrl+ZかCtrl+Uで元に戻す、Ctrl+Alt+ZかCtrl+Yでやり直し。</small><small><br>
+      </small><small>Escでコピーやベジエのリセット。 </small><small><br>
+      </small><small>スペースキーを押しながらキャンバスをドラッグするとスクロールの自由移動。</small><small><br>
+      </small><small>Ctrl+Alt+ドラッグで線の幅を変更。</small><br>
+      <font color="#509078"><br>
+      <font color="#006600">ツールバーのボタンと特殊な機能の簡単な説明</font></font><br>
+      <ul type="Circle">
+        <li><small>ペン先(通常ペン,水彩ペン,テキスト)</small><small><br>
+          </small><font color="#000000"><small>メインのフリーライン系のペンとテキスト</small><small><br>
+          </small></font><small> &nbsp; &nbsp; </small><small><br>
+          </small></li>
+        <li><small>ペン先2(トーン,ぼかし,他)</small><small><br>
+          </small><font color="#000000"><small>特殊な効果を出すフリーライン系のペン</small><small><br>
+          </small></font><small><br>
+          </small></li>
+        <li><small>図形(円や長方形)</small><small><br>
+          </small><font color="#000000"><small>長方形や円等の図形</small><small><br>
+          </small></font><small><br>
+          </small></li>
+        <li><small>特殊(コピーや反転等)</small><small><br>
+          </small><font color="#000000"><small>コピーは一度選択後、ドラッグして移動、コピーさせるツールです。</small><small><br>
+          </small></font><small><br>
+          </small></li>
+        <li><small>マスクモード指定(通常,マスク,逆マスク</small><small>）</small><small><br>
+          </small><font color="#000000"><small>マスクで登録されている色を描写不可にします。逆マスクはその逆。</small><small><br>
+          </small><small>通常でマスク無し。また右クリックでマスクカラーの変更が可能。</small></font><small><br>
+          </small><small><br>
+          </small></li>
+        <li><small>描写方法の指定。(手書き,直線,ベジエ曲線)</small><small><br>
+          </small><font color="#000000"><small> ペン先,描写機能指定ではありません。</small><small><br>
+          </small><small>また適用されるのはフリーライン系のツールのみです。</small><small><br>
+          </small></font><small><br>
+          </small></li>
+        <li><small>カラーパレット郡</small><small><br>
+          </small><font color="#000000"><small>クリックで色取得。右クリックで色の登録。Shift+クリックでデフォルト値。</small><small><br>
+          </small></font><small><br>
+          </small></li>
+        <li><small>RGBバーとalphaバー</small><small><br>
+          </small><font color="#000000"><small>細かい色の変更と透過度の変更。Rは赤,Gは緑,Bは青,Aは透過度を指します。</small><small><br>
+          </small><small>トーンはAlphaバーで値を変更する事で密度の変更が可能です。</small><small><br>
+          </small></font><small><br>
+          </small><small><br>
+          </small></li>
+        <li><small>線幅変更ツール</small><small><br>
+          </small><font color="#000000"><small>水彩ペンを選択時に線幅を変更した時、デフォルトの値がalpha値に代入されます。</small><small><br>
+          </small></font><small><br>
+          </small></li>
+        <li><small>線一時保存ツール</small><small><br>
+          </small><font color="#000000"><small>クリックでデータ取得。右クリックでデータの登録。(マスク値は登録しません)</small><small><br>
+          </small></font><small><br>
+          </small></li>
+        <li><small>全消し</small><br>
+        </li>
+      </ul>
+      <br>
+      <br>
+      <br>
+      <font color="#509078">投稿に関して：</font><br>
+      <small>絵が完成したら投稿ボタンで投稿します。</small><small><br>
+      </small><small>絵の投稿が成功した場合は指定されたURLへジャンプします。</small><small><br>
+      </small><small>失敗した場合は失敗したと報告するのみでどこにも飛びません。</small><small><br>
+      </small><small>単に重かっただけである場合、少し間を置いた後、再度投稿を試みて下さい。</small><br>
+      <small>この際二重で投稿される場合があるかもしれませんがそれは</small><small><br>
+      </small><small>WebサーバーかCGI側の処理ですのであしからず</small><small>。</small><br>
+      <br>
+      <font color="#509078">アンドゥを有効に利用するコツ</font><br>
+      <small>PaintBBSは膨大な量のアンドゥを無駄なく使う事で製作時間を短く出来るように</small><small><br>
+      </small><small>思案されたお絵かきソフトです。</small><small><br>
+      </small><small>他の絵掲示板を利用している方はアンドゥの少なさから（恐らく１回しかない）</small><small><br>
+      </small><small>線を長めに描写していると思います。</small><small><br>
+      </small><small>PaintBBSのアンドゥの性質上余り長い線を引かずに細かく描写していく事により</small><small><br>
+      </small><small>その真価を発揮します。</small><small><br>
+      </small><small>また、例えばフリーライン系ツールで背景を塗りつぶす時、一回も離さずに塗りつぶした場合</small><small><br>
+      </small><small>次の数回のアンドゥが少し重くなります。編集のしやすさから言っても何度か区切りをつけると良いです。</small><small><br>
+      </small><small>水彩、ぼかし等少し重めのペンでの長期描写も同様に短く区切りをつけて描写していくことをお勧めします。</small><small><br>
+      </small><small>基本的に贅沢に使用してもアンドゥが足りなくなることはそうないと思います。</small></td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<br>
+<font color="#804040" size="4">3 </font><a name="setup"><font color="#804040" size="4">
+配布方法</font></a><br>
+<ol type="1" start="1">
+  <li><a href="#on1" target="_self">pooさんのＣＧＩを使用する場合(When        you usethe
+applet(CGI) of poo)</a><br>
+  </li>
+  <li><a href="#on2" target="_self">新規に設置する場合(New        construction(aotamaCGI
+and more))</a><br>
+  </li>
+  <li><a href="#on3" target="_self">バージョンアップについて(about        versionup)</a><br>
+  </li>
+</ol>
+<ul type="Circle">
+  <li><a name="poo"><font color="#008000" size="4">pooさんのＣＧＩを使用する場合</font><font color="#000000">
+ (When you use the applet(CGI) of poo)</font></a><br>
+    <br>
+    <font color="#000000">The following files are the same as       thething
+of poo.<br>
+        please replace to 'oekaki.html'.as please 'PaintBBS.jar'        upload
+to server.</font><font color="#804040"><br>
+    <br>
+        今後pooさんのCGIが仕様変更された場合この方法で継続、<br>
+        共存が出来なくなる可能性もある事を御了承下さい。</font><br>
+        環境によってはこの設置方法が通用しない可能性もあります。失敗した場合は<br>
+        CGIの質問を受け付けているホームページ等へ質問してみてください。<br>
+    <br>
+        既にある環境に対して置き換えたい場合はpooさんのアプレット、.jarファイルがある場所に<br>
+        PaintBBS.jarを置いて下さい。同じくoekaki.htmlをアーカイブ内にあるoekaki.htmlをサーバーに<br>
+        あるファイルに対し、上書きして下さい。oekaki.htmlはアップデート版以外には存在しない可能性もあります。<br>
+    <br>
+    <br>
+        またpooさんのhtmlにある<br>
+        &lt;param name="cgi" value="getpic.cgi"&gt;<br>
+        &lt;param name="url" value="finish.cgi"&gt;<br>
+    <br>
+        とPaitBBS系のアーカイブに入っているhtmlにある<br>
+        &lt;param name="url_save" value="getpic.cgi"&gt;<br>
+        &lt;param name="url_exit" value="finish.cgi"&gt;<br>
+    <br>
+        はそれぞれ同じ意味を持ちますので、この部分を編集している方は同じように<br>
+        編集して下さい。<br>
+    <br>
+        oekaki.htmlがアーカイブ内に存在しない場合は既存のhtml（oekaki.htmlに相当するファイル）に記述されている<br>
+        &lt;applet&gt;タグを次に示すように編集して下さい。<br>
+    <font color="#8000ff">&lt;APPLET CODE="pbbs.PaintBBS.class"     ARCHIVE="PaintBBS.jar"
+NAME="paintbbs"        WIDTH="400" HEIGHT="420"&gt;<br>
+        &lt;param name="image_width" value="300"&gt;<br>
+        &lt;param name="image_height" value="300"&gt;<br>
+        &lt;param name="image_size" value="65"&gt;<br>
+    <br>
+        &lt;param name="undo" value="60"&gt;<br>
+        &lt;param name="undo_in_mg" value="12"&gt;<br>
+    <br>
+        &lt;param name="url_save" value="getpic.cgi"&gt;<br>
+        &lt;param name="url_exit" value="finish.cgi"&gt;<br>
+    <br>
+        &lt;param name="poo" value="true"&gt;<br>
+        &lt;/APPLET&gt;</font><font color="#804040"><br>
+    </font>他にも設定がありますし、全て省略可能ですので必ずしもこれで無いといけないという訳では<br>
+        ありません。<br>
+    <br>
+    <br>
+  </li>
+  <li><a name="new"><font color="#008000" size="4">新規に設置する場合</font><font color="#000000">
+ (New construction)</font></a><font color="#008000"><br>
+    <br>
+    </font><font color="#000000">Please see helpfile of CGI        Creaters<br>
+    </font>新規に設置する場合はCGI同梱アーカイブをダウンロードする必要があります。<br>
+        また設置方法はCGI作者の配布するヘルプをご覧下さい。<font color="#008000"><br>
+    </font><a href="readme.txt" target="_self">CGI作者のヘルプを開く（Open    theCGI
+help）</a><font color="#008000"><br>
+    <br>
+    </font><br>
+  </li>
+  <li><a name="up"><font color="#008000" size="4">バージョンアップについて</font><font color="#000000" size="4">
+ (about version up)</font></a><br>
+    <br>
+    <font color="#000000">please replace PaintBBS.jar, and        htmlfile.</font><br>
+        PaintBBS.jarを入れ替えるだけで作業は完了します。<br>
+    <br>
+        CGIのバージョンアップに関しては<a href="readme.html">CGI作者のヘルプ</a>をご覧下さい。<br>
+  </li>
+</ul>
+<font color="#804040" size="4">4 </font><a name="cutsomize"><font color="#804040">
+カスタマイズ</font></a><font color="#000000" size="4">customize</font><br>
+<font color="#000000">if you wantcustomize,prease write tagofparam to oekaki.html.<br>
+&lt;param name="name of option" value="value of option"&gt;</font><br>
+<br>
+<b>このアプレットは多くの箇所をカスタマイズする事が可能。</b><br>
+しかしすべて省略可能です。 <br>
+oekaki.htmlアプレットタグ内のparamタグに以下のような情報を記載してください。<br>
+例：&lt;param name="image_bkcolor" value="#ffffff"&gt;<br>
+<br>
+適用か非適用の選択は適用の場合true,yes,1のどれかを記述して下さい。非適用はそれ以外の値、<br>
+例えばfalse,no,0を記述して下さい。未記述の場合はデフォルト値が適用されます。<br>
+nameに変更する場所、valueに変更する値を記載。ステータスは現在以下の通り。<br>
+<table border="0">
+  <tbody>
+    <tr>
+      <td><font color="#804040">image_width</font> &nbsp;&nbsp; &nbsp;&nbsp;
+キャンバスの幅。<br>
+      <font color="#000000">width of canvas</font><br>
+      <font color="#804040"><br>
+ image_height</font> &nbsp;&nbsp; &nbsp; &nbsp; キャンバスの高さ。<br>
+      <font color="#000000">height of canvas</font><br>
+      <font color="#804040"><br>
+        image_bkcolor</font>　キャンバスの背景色<br>
+      <font color="#000000">painting color on the background of       canvas
+      </font><font color="#804040"><br>
+      <br>
+        image_bk</font>　アプレットの背景のイメージ（タイル張り表示）<br>
+      <font color="#000000">painting tile image(jpeg or gif).        onthe
+applet backgroung</font><br>
+      <br>
+      <font color="#804040">image_size</font>        ここに設定された値(KByte単位)を超えた場合<br>
+        減色処理を施します。色の劣化は極力抑えていますので<br>
+        通常この設定を適用する事を奨励します。0で減色無し。65Kbyte辺りが適当です。<br>
+      <font color="#000000">when this size is exceeded,the        coloris
+decreased. (unit of KByte)<br>
+      <br>
+      </font><font color="#804040">image_canvas</font>&nbsp;        指定されたイメージを読み込み、キャンバスに書き込みます。<br>
+        読み込めるフォーマットは環境に依存します。WinIEはpngを読み込めません。<br>
+        MACやNetScape6の場合は読めると思います。<br>
+ &nbsp; &nbsp; &nbsp; &nbsp; <font color="#804040"><br>
+        undo</font>　アンドゥの回数。（デフォルトは90回。）<br>
+      <font color="#000000">size of undo(default size is 90)</font><font color="#804040"><br>
+      </font><font color="#008000">アンドゥの回数指定ですが、この値にきっちり収まるものではなく、値は多少前後します。</font><font color="#804040"><br>
+      </font><font color="#008000">回数はundo_in_mgの倍数に収まる形となります。<br>
+      </font><font color="#804040"><br>
+        undo_in_mg</font>　アンドゥを幾つにまとめて保存しておくか。(デフォルトで15)<br>
+      <font color="#008000">この値を増やすとメモリの節約が出来るかわりにレスポンスが多少鈍くなります。<br>
+        減らすとその逆です。メモリはundo/undo_in_mg分消費します。<br>
+        最低３で最高アンドゥの回数です。アンドゥの回数を指した場合、メモリの消費は<br>
+        アンドゥの回数に関係なくキャンバス1枚分になります。</font><font color="#804040"><br>
+      <br>
+        color_text</font>        アイコン等アプレットのテキストカラー <br>
+      <font color="#000000">word colors</font><font color="#804040"><br>
+      <br>
+        color_bk</font>　アプレットの背景カラー<br>
+      <font color="#000000">painting color to applet        ofbackground
+  </font><font color="#804040"><br>
+      <br>
+        color_bk2</font>　アプレットの網状の線のカラー<font color="#804040"><br>
+      </font><font color="#000000">draws lines on the        backgroundof
+applet</font><br>
+      <font color="#804040"><br>
+        color_icon</font>　アイコンのカラー<br>
+      <font color="#000000">painting color of icons</font><font color="#804040"><br>
+      <br>
+color_frame</font> アイコンの枠のカラー<br>
+      <font color="#000000">frame of icons</font><font color="#804040"><br>
+      <br>
+ color_iconselect</font>　アイコンを選択時出る枠のカラー<br>
+      <font color="#000000">painting color of icons selection</font><font color="#804040"><br>
+      <br>
+color_bar</font> スクロールバーのバーのカラー<br>
+      <font color="#000000">      color of&nbsp; scrollbars</font><font color="#804040"><br>
+      <br>
+        url_save</font>　保存を担当するCGI(若しくはそれに相当するもの)<br>
+      <font color="#000000">place send data of image(CGI or etc.)</font><font color="#804040"><br>
+      <br>
+        url_exit</font> 保存成功時にジャンプするURL<br>
+      <font color="#000000">after fineshed,jump to URL.</font><font color="#804040"><br>
+      <br>
+        url_target </font>保存成功時にジャンプするURLを指定するターゲット<br>
+(複数投稿は出来ない仕様になっていますのでご注意下さい)<br>
+      <font color="#000000">target of frame.</font><font color="#804040"><br>
+      <br>
+ poo</font> &nbsp; &nbsp; &nbsp; &nbsp; 保存フォーマットを既に存在する絵掲示板のデータと互換にする &nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; <br>
+これを適用した場合PaintBBSの拡張機能は適用されません。<br>
+（アプレットとoekaki.htmlを差し替えるだけでも動作すると言う意味です。）<br>
+例外としてサムネイルを設定した場合は送信するようにしておきました。<br>
+ただしpoo互換CGIでサムネイルを送信した場合、画像が壊れますので御注意下さい。 <br>
+詳しくは<a href="#creater">こちら</a>。 &nbsp;&nbsp; &nbsp; <br>
+      <font color="#000000">poo CGI format and to &nbsp; synchronize,withtrue.
+      </font><br>
+      <br>
+      <font color="#804040">send_advance</font> Javaの標準URLConnectionを使用せず環境に依存しない独自の方法でデータを投稿します。<br>
+この機能を使用時は送信状況を細かく表示する事が出来ます。また環境に依存しません。<br>
+投稿に失敗した場合標準のURLConnectionで投稿しますので通常falseを選択する必要はありません。<br>
+標準URLConnectionは環境に依存しさらに送信状況は細かく表示されません（JavaURLで送信中と出るだけです）<br>
+この設定が無い場合標準でtrueが選択されます。<br>
+      <font color="#000000">Use advanced URLConnection. true or false</font><br>
+      <br>
+      <font color="#804040">send_header</font> データを送信した時POSTデータの一番初めに指定されたフラグを初めに送信します。<br>
+      <font color="#804040">send_language</font> データのエンコードの種類<br>
+データは指定された言語へエンコードを施し送られます。languageになにも指定していない場合は<br>
+utf8が選択されます。日本語を使いたい場合はsjis,jis,euc,utf8のいずれかを記述して下さい。<br>
+拡張ヘッダは個々のCGI作者に開放している物でデフォルト値等は存在しません。<br>
+      <font color="#000000">Value is transmitted at the beginning of firsttransmitting
+data.data foamat</font><br>
+ &nbsp; &nbsp; &nbsp; &nbsp; <br>
+      <font color="#804040"> thumbnail_width<br>
+thumbnail_height</font> 送信するサムネイル画像の横幅と縦幅です。%でも指定可能。<br>
+両方画像と同じ大きさだったり(両方100%等)両方設定が無い場合はサムネイルを送信しません。<br>
+詳しくは<a href="#creater">こちら</a>。<br>
+      <font color="#000000">width and height of samnail</font><br>
+      <br>
+        以下PaintChat互換<br>
+      <font color="#804040"><br>
+      <br>
+        tool_advance </font>色数が増えるツールの使用を制限します。trueで可falseで不可<br>
+      <font color="#000000">Use limitation of tool which uses a       lot
+of colors. true or false</font><br>
+      <br>
+      <font color="#804040">tool_color_button</font>        ボタンの色(ツールバー）<br>
+      <font color="#000000">colors buttons(tool bar)<br>
+      <br>
+      </font><font color="#804040">tool_color_button2</font>        ボタンの色(ツールバー)<br>
+      <font color="#000000">colors of buttons(toolbar)</font><br>
+      <br>
+      <font color="#804040">tool_color_text</font>        テキストの色(ツールバー)<br>
+      <font color="#000000">color of text(toolbar)<br>
+      </font><br>
+      <font color="#804040">tool_color_bar </font>変更バーの色(ツールバー)<br>
+      <font color="#000000">color of value change bar(toolbar)<br>
+      </font><br>
+      <font color="#804040">tool_color_frame</font> 枠の色(ツールバー)<br>
+      <font color="#000000">color of&nbsp; buttons frame(toolbar)</font><br>
+      <br>
+      <font color="#804040">color_1～12</font>&nbsp;        パレットのカラー<br>
+      <font color="#000000">color_1~12 is palette colors</font><br>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>
+<br>
+<br>
+　<br>
+<font color="#804040" size="4">5 </font><a name="qa"><font color="#804040" size="4">
+確認されている問題とその解決方法</font></a><br>
+<ol type="1" start="1">
+  <li><a href="#o1" target="_self">アプレットをバージョンアップしてもブラウザが認識せずバージョンが変わらない場合<br>
+    <br>
+    </a></li>
+  <li><a href="#o2" target="_self">アーカイブにアプレットファイルPaintBBS.jarが存在しない時<br>
+    <br>
+    </a></li>
+  <li><a href="#o3" target="_self">水彩ペン、ぼかしペン等特殊なペンが使用出来ない時<br>
+    <br>
+    </a></li>
+  <li><a href="#o4" target="_self">投稿が出来ない場合<br>
+    <br>
+    </a></li>
+  <li><a href="#o5" target="_self">拡大ツール等が効かなくなる、拡大時歪む場合<br>
+    <br>
+    </a></li>
+  <li><a href="#o6" target="_self">アプレットが表示されない時(ステータスバーにpbbs.PaintBBS  &nbsp;
+not foundとでている時)<br>
+    <br>
+    </a></li>
+  <li><a href="#o7" target="_self">投稿時色が変わってしまう場合<br>
+    <br>
+    </a></li>
+  <li><a href="#o8" target="_self">色数が増え、ファイルが大きくなりBBSの設置が難しい場合</a><br>
+    <br>
+    <br>
+    <br>
+  </li>
+</ol>
+<ol type="1" start="1">
+  <li><a name="o1"><font color="#400080">アプレットをバージョンアップしてもブラウザが認識せずバージョンが変わらない場合</font></a><br>
+    <br>
+        ブラウザが新しいアプレットを認識せずキャッシュから<br>
+        アプレットを取得する為このような状態が起こります。<br>
+        とくにローカルで試しに開いて見た時等は良く前のバージョンのままになっています。<br>
+        解決方法としてはアプレットのファイル名を変更し、<br>
+        アプレットタグのオプションarchiveに書き込まれているファイル名を変更して下さい。<br>
+    <br>
+    <br>
+  </li>
+  <li><a name="o2"><font color="#400080">アーカイブにアプレットファイルPaintBBS.jarが存在しない時</font></a><br>
+    <br>
+        eoと言う解凍ソフトを使用している場合、「徹底解凍しますか？」と聞かれますが、<br>
+        これを許可してしまいますとアプレットファイルまで解凍されてしまいます。<br>
+        ですので徹底解凍の選択は「いいえ」を選択するようにしてください。<br>
+        基本的に徹底解凍をすると正常に動作しないソフトがある可能性がある事を<br>
+        覚えておくと良いかもしれません。<br>
+    <br>
+    <br>
+  </li>
+  <li><a name="o3"></a><font color="#400080">水彩ペン、ぼかしペン等特殊なペンが使用出来ない時<br>
+    <br>
+    </font>PaintBBS1.30で修正済みです。<br>
+    <br>
+    <br>
+  </li>
+  <li><a name="o4"><font color="#400080">投稿が出来ない場合</font></a><br>
+    <br>
+        サーバーが重い時、もしくは指定されたCGIが存在しない場合や<br>
+        ＣＧＩの設定を間違えている場合の時に発生します。<br>
+        投稿に失敗したとしても描いた絵は残っていますので、<br>
+        しばらく待った後再度投稿する事をお勧めします。<br>
+ パラメータのurl_saveの設定先にＣＧＩがなかったりアクセス出来ない場合は成功しません。<br>
+またCGIと違う場所のWeb領域にPaintBBS.jarが置かれている場合は送信が出来なくなる可能性があります。<br>
+ 値をhttp://から始まる絶対URLで指定すると良い場合もあります。<br>
+ 細かい設定は個々のCGI作者にお尋ね下さい。<br>
+    <br>
+    <br>
+  </li>
+  <li><a name="o5"><font color="#400080">拡大ツール等が効かなくなる、拡大時ゆがむ時場合</font></a><br>
+    <br>
+        PaintBBS1.10以前のバージョンでは低スペックの方はリソース不足を起こす可能性がありますが、<br>
+        1.11以降は少しはマシになっているはずです。気になる方はバージョンアップをお勧めします。<br>
+        また1.11以前はディスプレイの問題により、ブラウザのウインドウが特定の位置にあるとき<br>
+歪む可能性がありますので1.12以降の最新版をご利用下さい。<br>
+    <br>
+    <br>
+  </li>
+  <li><a name="o6"><font color="#400080">アプレットが表示されない時(ステータスバーにpbbs.PaintBBS
+        not foundとでている時)</font></a><br>
+    <br>
+        これはPaintBBS.jarが見つからなかった時に起こります。<br>
+        解決方法としてhtmlファイルをテキストエディッタ等で開き、&lt;applet&gt;タグ内のarchive内に書かれている、<br>
+        PaintBBS.jarをhttp://から始まるURLに修正して下さい。<br>
+    <br>
+    <font color="#804040">例:PaintBBSがhttp://foo.com/PaintBBS.jarにある場合<br>
+    </font>&lt;applet archive="http://foo.com/PaintBBS.jar"&gt;<br>
+    <br>
+        これで駄目な場合はそもそもhtmlに書かれたｕｒｌにPaintBBS.jarが存在しない場合や<br>
+ その場所に置く事を許可されていない場合等です。<br>
+    <br>
+        ネットスケープ4.*環境の時,日本語が入ったローカルディレクトリで試した場合<br>
+        アプレットは読み込まれませんので御注意下さい。<br>
+    <br>
+  </li>
+  <li><a name="o7"><font color="#400080">投稿時色が変わってしまう場合</font></a><font color="#400080"><br>
+    <br>
+    </font>PaintBBS1.30からは完全に修正されています。<br>
+    <br>
+    <br>
+  </li>
+  <li><a name="o8"><font color="#0000a0">色数が増え、ファイルが大きくなりBBSの設置が難しい場合</font></a><br>
+    <br>
+ 色数や画像のサイズが増えますと画像データの大きさが大幅に増加します。<br>
+その場合そのまま使用すると使い勝手が悪くなりますので次のどれかを<br>
+採用するようにして下さい。<br>
+    <br>
+PaintBBSは画像の<a href="#h7">サムネイル</a>を生成し、送信する機能があります。<br>
+サムネイルに対応したCGIを使用すれば画像が重くても大丈夫な筈です。<br>
+    <br>
+        データの量が指定された容量を越えた場合減色する機能を追加しました。<br>
+        色は余り劣化しませんが、グラデーションが若干少なくなります。<br>
+        かなり容量が減りますのでこれで十分ではないかと思います。<br>
+        &lt;param name="image_size" value="65"&gt;<br>
+        これで65KByteを超えた場合減色すると言う意味です。<br>
+    <br>
+ 水彩、ぼかし、焼き込み等の色数が大幅に増加するツールの使用を制限する<br>
+        パラメータをOFFにすることです。oekaki.html(に相当するHTML)のアプレットタグ内に<br>
+        &lt;param name="advance" value="false"&gt;<br>
+ と記入、もしくは編集することによりツールバーから取り除くことが出来ます。<br>
+(通常ペンでalpha値の変更は制限出来ませんが、<br>
+水彩とは性質が違い、あまり色数は増えないと思います)<br>
+    <br>
+    <br>
+  </li>
+</ol>
+<a name="creater"></a><font color="#804040" size="4">6 CGI作者の方への情報</font><br>
+<br>
+<font color="#000000">this is the format of POST Data<br>
+<br>
+P(1Byte Character)<br>
+Length of The header for CGI author(8byte Characters)<br>
+The header for CGI author<br>
+Length of PＩNG<br>
+\r\n<br>
+PING<br>
+Length of thumbnail(format is PING　8byte Characters)<br>
+thumbnail</font><font color="#000000">(format is PING)<br>
+<br>
+Length is not transmitted, either, when there is not thumbnail</font><font color="#000000">
+.<br>
+<br>
+format of poo=true<br>
+0x00000000<br>
+\r\n<br>
+PING<br>
+Lnegth of thumbnail</font><font color="#000000">l(8byte characters)<br>
+thumbnail</font><br>
+<br>
+<br>
+<br>
+CGIに送信するデータの説明をします。&lt;&gt;は説明の便宜上つけているだけです。<br>
+send_headerはアプレットのparamタグで記述した場合送信されます。<br>
+send_headerは付け足しても\rを使用しない限りpooCGIと互換性がなくなることはありません。<br>
+<br>
+<br>
+P(1Byteの識別文字)<br>
+拡張ヘッダ長(必ず8文字8Byte)<br>
+拡張ヘッダ<br>
+画像の大きさ(必ず8文字8Byte)<br>
+\r\n(互換性の為入れています。ここから下はバイナリ含むの意味)<br>
+画像<br>
+サムネイル長(必ず8文字8Byte)<br>
+サムネイル<br>
+<br>
+長さは8文字のアスキー文字で送信されます。<br>
+足りない分は0で埋められます。(1は00000001)<br>
+サムネイルを送信しない場合はサムネイル長とサムネイルは送信されません。<br>
+<br>
+poo=trueの時は従来の<br>
+0x00000000<br>
+\r\n<br>
+画像データ<br>
+サムネイル長(必ず8文字8Byte)<br>
+サムネイル<br>
+を送信します。<br>
+<br>
+サムネイルを送信しない場合はpoo=falseであっても<br>
+pooCGI互換です。pooCGIとは互換ですが旧バージョンの藍珠CGIとは非互換ですので、<br>
+現状の藍珠CGIを利用する場合はpoo=trueをfalseに変えないで下さい。<br>
+<br>
+拡張ヘッダはアプレットのパラメータ<br>
+&lt;param name="send_header" value="この部分の文字列"&gt;<br>
+を送信します。この部分はCGI製作者が容易に開発を<br>
+可能にする為に入れた物ですので制限は特に定めてありません。<br>
+デフォルトはUTF-8ですのでShift-JIS等を利用したい場合は<br>
+&lt;param name="send_language" value="sjis"&gt;と言う感じのパラメータを追加して<br>
+下さい。<br>
+<br>
+サムネイルは<br>
+thumbnail_width,thumbnail_heightのどちらかに画像の大きさより<br>
+小さな値が入った場合作成、送信されます。<br>
+%での指定も可能。(どのパラメータにも指定可能であったりします)<br>
+<br>
+ついでにcompress_levelで減色レベルも変更可能。<br>
+4がデフォルト。0でも微妙に減色されます。<br>
+<br>
+<br>
+<br>
+送信後PaintBBSはデータを受け取りますが現在は特に何もしません。<br>
+近い将来退室URLになる可能性もあります。<br>
+<br>
+<br>
+<br>
+<br>
+JavaScriptが使用可能な場合幾つかのライブコネクトが可能です。<br>
+<br>
+document.paintbbs.getColors(String)パレットを取得<br>
+document.paintbbs.setColors(String)パレットをセット<br>
+カラーは改行で区切られた#RRGGBBの16進です。<br>
+<br>
+反対に<br>
+function paintBBSCallback(value)<br>
+はアプレットから特定のタイミングで送信されます。<br>
+現在はアプレットを開始した時(valueは"start")と送信直前(valueは"header")のみです。<br>
+headerの時に有効なテキストを返した場合拡張ヘッダとして送信されます。<br>
+send_headerパラメータより優先されます。<br>
+<br>
+ライブコネクトを使用時返す値は必ずStringオブジェクトを宣言してから<br>
+返すようにして下さい。(Netscape4.*対策)<br>
+例<br>
+res=new String("this is test");<br>
+return res;<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<div align="Right"><br>
+<a href="http://www1.harenet.ne.jp/~shirato/" target="javaoco">Javaなお子様的HP</a><br>
+(shi-cyan webpage)<br>
+</div>
+</body>
+</html>
