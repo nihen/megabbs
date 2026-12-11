@@ -37,6 +37,13 @@ sub relink_file {
     my $n = relink($h);
     save($path, $h) if $n ne $h;
 }
+# サイトのトップ（板一覧）。設定の body タグと boardmenu.txt から作る
+sub save_top {
+    open(my $c, '<', './config.cgi') or return; my @c = <$c>; close $c; tr/\r\n//d for @c;
+    my ($site, $sub, $body) = @c[0, 1, 23];
+    open(my $m, '<', './boardmenu.txt') or return; local $/; my $menu = <$m>; close $m;
+    save("$htmlpath/index.html", qq{<html><head>\n<meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">\n<meta name="viewport" content="width=device-width">\n<title>$site</title>\n</head>\n$body\n<center><h1>$site</h1>$sub</center>\n<TABLE align=center width="85%" BORDER="1"><TR><TD>\n$menu\n</TD></TR></TABLE>\n</body></html>\n});
+}
 sub run {
     if (open(my $c, '<', './config.cgi')) {
         my @c = <$c>; close $c; tr/\r\n//d for @c;
@@ -62,6 +69,7 @@ sub run {
         relink_file("$d/index.html");
         relink_file($_) for grep { (stat)[9] > time - 300 } glob("$d/html/*.html");
     }
+    save_top();
     save("$htmlpath/new.html",   render('./new.cgi', ''));
     save("$htmlpath/new_i.html", render('./new.cgi', 'i=on'));
 }
