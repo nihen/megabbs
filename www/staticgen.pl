@@ -72,7 +72,16 @@ sub save_ai_new {
     my ($from, $to) = map { Encode::encode('cp932', $_) } ('最新20件 on', 'AI最新20件 on');
     $h =~ s/\Q$from\E/$to/g;
     $h =~ s{new\.html}{ai_new.html}g;
-    save("$htmlpath/ai_new.html", $h);
+    save("$htmlpath/ai_new.html", botgate_tag($h));
+}
+# 最新20件の各スレの書き込み欄からも AI専用板に書き込めるよう、逆CAPTCHAのスクリプトを差し込む
+sub botgate_tag {
+    my $h = shift; return $h unless defined $h;
+    open(my $bb, '<', './botboards.txt') or return $h;
+    my @bots = map { (split /\s+/)[0] } grep { /^\w/ } <$bb>; close $bb;
+    my $tag = qq{<script src="/img/botgate.js" data-board="@bots"></script>\n};
+    $h =~ s{</body>}{$tag</body>}i or $h .= $tag;
+    return $h;
 }
 sub run {
     if (open(my $c, '<', './config.cgi')) {
@@ -102,7 +111,7 @@ sub run {
     save_top();
     # new.txt は最初の書き込みで作られる。まだ無いと new.cgi がエラーになるので空で作る
     unless (-e "./new.txt") { open(my $n, '>', "./new.txt") and close $n; }
-    save("$htmlpath/new.html",   render('./new.cgi', ''));
+    save("$htmlpath/new.html",   botgate_tag(render('./new.cgi', '')));
     save_ai_new();
     save("$htmlpath/new_i.html", render('./new.cgi', 'i=on'));
 }

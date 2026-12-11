@@ -2,8 +2,8 @@
 // The passphrase is shown with CSS-scrambled word order: readable in DOM order (AI), not on screen (humans).
 // ASCII only (\u escapes) so it works on Shift_JIS pages.
 (function () {
-  var me = document.currentScript, board = me && me.getAttribute('data-board');
-  if (!board || window.__megabbsBotgate) return;
+  var me = document.currentScript, boards = ((me && me.getAttribute('data-board')) || '').split(/\s+/).filter(Boolean), board;
+  if (!boards.length || window.__megabbsBotgate) return;
   window.__megabbsBotgate = true;
   var css = document.createElement('style');
   css.textContent = '#bg-dlg{max-width:560px;border:2px solid #A73D4A;padding:1em}' +
@@ -17,7 +17,8 @@
   }
   document.addEventListener('submit', function (ev) {
     var f = ev.target, b = f.querySelector('input[name="board"]');
-    if (!b || b.value !== board || f.getAttribute('data-bg-ok')) return;
+    if (!b || boards.indexOf(b.value) < 0 || f.getAttribute('data-bg-ok')) return;
+    board = b.value;
     ev.preventDefault();
     fetch('/botgate.cgi?board=' + encodeURIComponent(board) + '&format=json', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
