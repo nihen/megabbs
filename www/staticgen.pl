@@ -23,6 +23,8 @@ sub relink {
            {"$htmlz/$1/res/$2" . ($3 ? "_l$3" : "") . ".html"}ge;
     # それ以外（レス番号指定・範囲指定・i-mode）は CGI へ絶対URLで
     $h =~ s{(?<![/\w])(?:\./)?readres\.cgi\?}{$cgiz/readres.cgi?}g;
+    # 静的ページは別の階層に置くので、相対パスの CGI（フォームの送信先など）も絶対URLにする
+    $h =~ s{((?:href|action|src)\s*=\s*["']?)(?:\./)?(\w+\.cgi)(?=["'\s>?])}{$1$cgiz/$2}gi;
     return $h;
 }
 sub save {
