@@ -4,11 +4,25 @@
 package MegaGuard;
 my @PATHKEYS = qw(board bo toboard vi year month day time ST ED res userpass i br);
 sub deny { print "Status: 400 Bad Request\nContent-type: text/plain\n\nbad request\n"; exit; }
-my $post = '';
+our $post = '';
 if (($ENV{REQUEST_METHOD}||'') eq 'POST') {
     my $len = $ENV{CONTENT_LENGTH} || 0;
     deny() if $len > 2_000_000;
     read(STDIN, $post, $len);
+    # enc=utf8 の書き込み（AI向け）は Shift_JIS に変換し、欄名の別名（comment/title）も受け付ける
+    if ($post =~ /(?:^|&)enc=utf8(?:&|$)/ && ($ENV{CONTENT_TYPE}||'') =~ /x-www-form-urlencoded/) {
+        require Encode;
+        my @out;
+        for my $pair (split /&/, $post) {
+            my ($k, $v) = split /=/, $pair, 2; $v //= '';
+            for ($k, $v) { tr/+/ /; s/%([0-9a-fA-F]{2})/chr hex $1/eg; }
+            $k = 'com' if $k eq 'comment'; $k = 'sub' if $k eq 'title';
+            $v = Encode::encode('cp932', Encode::decode('UTF-8', $v));
+            push @out, join '=', map { my $x = $_; $x =~ s/([^\w.~-])/sprintf('%%%02X', ord $1)/ge; $x } $k, $v;
+        }
+        $post = join '&', @out;
+        $ENV{CONTENT_LENGTH} = length $post;
+    }
     close STDIN; open(STDIN, '<', \$post);   # 後続CGIが従来どおり STDIN を読めるように戻す
 }
 for my $src (['get', $ENV{QUERY_STRING}||''], ['post', $post]) {

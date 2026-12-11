@@ -5,7 +5,7 @@
 package MegaBotGate;
 use Digest::SHA qw(sha256_hex hmac_sha256_hex);
 our $DIR = './botgate';
-our $TTL = 30;
+our $TTL = 120;
 
 sub secret {
     mkdir $DIR, 0700;
@@ -24,6 +24,15 @@ sub is_bot_board { my $b = shift; return scalar grep { $_ eq $b } boards(); }
 sub numbers {
     my ($nonce) = @_; my $s = secret();
     return map { hex(substr(hmac_sha256_hex("$nonce:$_", $s), 0, 6)) } 0 .. 63;
+}
+# 読解パズルの合言葉（3語）。nonce から決まる
+our @WORDS = qw(apple river seven cloud tiger piano lemon rocket forest silver
+  candle mango violet anchor desert pepper winter castle orbit marble
+  falcon garden helmet island jungle kettle ladder meadow nickel oyster
+  parrot quartz saddle tunnel velvet walnut yogurt zipper bamboo cactus);
+sub passphrase {
+    my ($nonce) = @_; my $s = secret();
+    return map { $WORDS[hex(substr(hmac_sha256_hex("$nonce:w$_", $s), 0, 4)) % @WORDS] } 0 .. 2;
 }
 sub issue {
     my ($board) = @_;
@@ -45,7 +54,8 @@ sub verify {
     return '板が違います' unless $b eq $board;
     return '署名が不正です' unless $sig eq substr(hmac_sha256_hex("$b.$t.$rand", secret()), 0, 16);
     return "制限時間（${TTL}秒）を過ぎました" if time - $t > $TTL || $t > time + 5;
-    return '答えが違います' unless defined $answer && lc($answer) eq expected($nonce);
+    my $a = lc($answer // ''); $a =~ s/^\s+|\s+$//g; $a =~ s/\s+/ /g;
+    return '答えが違います' unless $a eq expected($nonce) || $a eq join(' ', passphrase($nonce));
     # 使用済みの記録（古いものは捨てる）
     my $used = "$DIR/used";
     open(my $fh, '+>>', $used) or return '記録に失敗しました';
