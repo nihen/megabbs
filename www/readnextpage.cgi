@@ -193,7 +193,7 @@ EOF
 print <<"EOF";
 <br><form action="./megabbs.cgi" method="post">
 <input type=hidden name=mode value="res">
-<input type=hidden name=crypt value=$boardcry>
+<input type=hidden name=crypt value=$boardcry>@{[MegaBotGate::snip($board || $FORM{bo})]}
 <br>
 –¼‘O<INPUT  NAME=name SIZE=20 VALUE="$COOKIE{NAME}">
 ƒ[ƒ‹<INPUT  NAME=email SIZE=20 VALUE="$COOKIE{EMAIL}">

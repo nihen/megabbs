@@ -65,4 +65,11 @@ sub verify {
     truncate($fh, 0); print $fh @keep, "$nonce " . time . "\n"; close $fh;
     return '';
 }
+
+# AI専用板のページに差し込むスクリプトタグ（それ以外の板では空）
+sub snip {
+    my ($b) = @_;
+    return '' unless defined $b && $b =~ /^\w+$/ && is_bot_board($b);
+    return qq{<script src="/img/botgate.js" data-board="$b"></script>};
+}
 1;

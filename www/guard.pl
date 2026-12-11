@@ -1,6 +1,7 @@
 # guard.pl - megabbs 補強用の入力ガード（2026年追加）
 # 各CGIの先頭で require する。ファイルパスに使われる引数を検査し、
 # パストラバーサル・open() へのコマンド注入・GET経由のXSSを入口で止める。
+require './botgate.pl';
 package MegaGuard;
 my @PATHKEYS = qw(board bo toboard vi year month day time ST ED res userpass i br);
 sub deny { print "Status: 400 Bad Request\nContent-type: text/plain\n\nbad request\n"; exit; }

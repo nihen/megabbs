@@ -192,7 +192,7 @@ print <<"EOF";
 <BASE target=_self>
 <form action="megabbs.cgi" method="post">
 <input type=hidden name=mode value="res">
-<input type=hidden name=crypt value=$boardcry>
+<input type=hidden name=crypt value=$boardcry>@{[MegaBotGate::snip($board || $FORM{bo})]}
 sage<input type="checkbox" name="sage" value="on">@
 pre<input type="checkbox" name="pre" value="on">@
 “™•<input type="checkbox" name="touhaba" value="on">
@@ -229,7 +229,7 @@ EOF
 }else{
 print <<"EOF";
 <form action=megabbs.cgi method=post>
-<input type=hidden name=crypt value=$boardcry>
+<input type=hidden name=crypt value=$boardcry>@{[MegaBotGate::snip($board || $FORM{bo})]}
 <input type=hidden name=mode value=res>
 <input type=hidden name=i value=on>
 EOF

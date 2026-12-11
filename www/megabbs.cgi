@@ -811,7 +811,7 @@ _EOF_
 else{
 print HTML <<"_EOF_";
 <form action=$cgizpath/megabbs.cgi method="POST">
-<input type=hidden name=crypt value=$boardcry>
+<input type=hidden name=crypt value=$boardcry>@{[MegaBotGate::snip($board || $FORM{bo})]}
 <input type=hidden name=mode value=regist>
 <input type=hidden name=board value=$board>
 pre<input type=checkbox name=pre value=on>　
@@ -1033,7 +1033,7 @@ print HTML<<"_EOF_";
 <base target=_self>
 <dd>
 <form action=$cgizpath/megabbs.cgi method=post>
-<input type=hidden name=crypt value=$boardcry>
+<input type=hidden name=crypt value=$boardcry>@{[MegaBotGate::snip($board || $FORM{bo})]}
 <input type=hidden name=mode value=res>
 sage<input type=checkbox name=sage value=on>　
 pre<input type=checkbox name=pre value=on>　
@@ -1458,7 +1458,7 @@ Content-type: text/html
 <html><head><title>$bbstitleにスレッドを立てる</title></head><body bgcolor=white>
 $bbstitleにスレッドを立てる
 <form action=$cgizpath/megabbs.cgi method="POST">
-<input type=hidden name=crypt value=$boardcry>
+<input type=hidden name=crypt value=$boardcry>@{[MegaBotGate::snip($board || $FORM{bo})]}
 <input type=hidden name=mode value=regist>
 <input type=hidden name=mode2 value=i>
 <input type=hidden name=board value=$FORM{board}>

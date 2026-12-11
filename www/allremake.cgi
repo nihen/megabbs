@@ -245,7 +245,7 @@ _EOF_
 else{
 print HTML <<"_EOF_";
 <form action=$cgizpath/megabbs.cgi method="POST">
-<input type=hidden name=crypt value=$boardcry>
+<input type=hidden name=crypt value=$boardcry>@{[MegaBotGate::snip($board || $FORM{bo})]}
 <input type=hidden name=mode value=regist>
 <input type=hidden name=board value=$board>
 pre<input type=checkbox name=pre value=on>Å@
@@ -467,7 +467,7 @@ print HTML<<"_EOF_";
 <base target=_self>
 <dd>
 <form action=$cgizpath/megabbs.cgi method=post>
-<input type=hidden name=crypt value=$boardcry>
+<input type=hidden name=crypt value=$boardcry>@{[MegaBotGate::snip($board || $FORM{bo})]}
 <input type=hidden name=mode value=res>
 sage<input type=checkbox name=sage value=on>Å@
 pre<input type=checkbox name=pre value=on>Å@
