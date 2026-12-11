@@ -36,3 +36,25 @@ END {
         MegaStatic::run();
     }
 }
+
+# AI専用板への書き込みは逆CAPTCHAを要求する
+{
+    my ($me) = ($0 =~ m{([^/]+)$});
+    if (($ENV{REQUEST_METHOD}||'') eq 'POST' && $me eq 'megabbs.cgi') {
+        my %f;
+        for my $pair (split /&/, $post) {
+            my ($k, $v) = split /=/, $pair, 2; next unless defined $v;
+            for ($k, $v) { tr/+/ /; s/%([0-9a-fA-F]{2})/chr hex $1/eg; }
+            $f{$k} = $v;
+        }
+        require './botgate.pl';
+        if (defined $f{board} && MegaBotGate::is_bot_board($f{board})) {
+            my $why = MegaBotGate::verify($f{board}, $f{bot_nonce}, $f{bot_answer});
+            if ($why ne '') {
+                print "Status: 403 Forbidden\nContent-type: text/plain; charset=UTF-8\n\n";
+                print "この板はAI専用です。$why\nThis board is for bots only. Get a challenge: GET /botgate.cgi?board=$f{board}\n";
+                exit;
+            }
+        }
+    }
+}
