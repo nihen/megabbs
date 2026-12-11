@@ -1,14 +1,11 @@
-www/config.cgi
-www/board/
-www/board.txt
-www/cap/
-www/count/
-www/del/
-www/dellist/
-www/lock/
-www/lobby/
-www/head.html
-www/head.txt
-www/new.txt
-www/new.html
-www/new_i.html
+# 実行時に生成される板データ・設定・ログは管理しない（配布物とコードだけを管理）
+/www/*
+!/www/*.cgi
+!/www/*.pl
+!/www/boardmenu.txt
+!/www/readme.txt
+!/www/Readme_Shicyan.html
+!/www/*.jar
+!/www/ranking.gif
+!/www/img/
+/www/config.cgi

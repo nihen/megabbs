@@ -127,9 +127,7 @@ print <<"_EOF_";
 <Script Language="JavaScript">
 <!--
 //カラーを取得するメソッドのサンプル。
-function getColors(){
-colors=document.paintbbs.getColors();
-}
+
 //-->
 </Script>
 
@@ -142,31 +140,18 @@ Macの方はプラウザーを<a href="http://www.icab.de/download.html" target="_blank">
 </div>
 <body bgcolor="#CCCCFF" text="#505078" link="#FF0000" vlink="#800080" alink="#FF00FF onUnload="getColors()">
 <CENTER>
-<APPLET CODE="pbbs.PaintBBS.class" ARCHIVE="$htmlzpath/PaintBBS1_43.jar" NAME="paintbbs" WIDTH="$appletwidth" HEIGHT="$appletheight">
-<param name="image_width" value="$image_width">
-<param name="image_height" value="$image_height">
-
-<param name="image_bkcolor" value="$image_bkcolor">
-
-<param name="undo" value="$undo">
-<param name="undo_in_mg" value="$undo_in_mg">
-<param name="image_size" value="65">
-
-<param name="color_text" value="$color_text">
-<param name="color_bk" value="$color_bk">
-<param name="color_bk2" value="$color_bk2">
-
-<param name="color_icon" value="$color_icon">
-<param name="color_iconselect" value="$color_iconselect">
-
-<param name="jp" value="$jp">
-
-<param name="url_save" value="oekakimega.cgi?board=$FORM{board}&time=$time">
-<param name="url_exit" value="oekakimega.cgi?board=$FORM{board}&time=$time&mode=coment&width=$image_width&height=$image_height">
-<param name="poo" value="true">
-
-<param name="tool_advance" value="true">
-</APPLET>
+<canvas id="oekaki" width="$image_width" height="$image_height" data-bg="$image_bkcolor"
+ data-save="oekakimega.cgi?board=$FORM{board}&time=$time"
+ data-exit="oekakimega.cgi?board=$FORM{board}&time=$time&mode=coment&width=$image_width&height=$image_height"
+ style="border:1px solid #505078;background:#fff;touch-action:none;max-width:100%"></canvas><br>
+<button type="button" data-tool="pen" style="font-weight:bold">ペン</button>
+<button type="button" data-tool="eraser">消しゴム</button>
+色<input type="color" id="oe-color" value="#000000">
+太さ<input type="range" id="oe-size" min="1" max="30" value="3">
+<button type="button" id="oe-undo">戻す</button>
+<button type="button" id="oe-clear">全消し</button>
+<button type="button" id="oe-send">投稿する</button>
+<script src="$htmlzpath/img/oekaki.js"></script>
 <br>
 (↓中級者以上向け)<br>
 設定は必ず絵を描く前に<br>
@@ -406,7 +391,9 @@ $PNGlength = $ENV{'CONTENT_LENGTH'} - $end;
 
 
 ######PNGイメージを取り出す
-$PNGdata = substr($buffer,$end + 1 ,$PNGlength);#データ開始セグメント：PNGデータサイズの最終+1
+$PNGdata = substr($buffer,$end + 1 ,$PNGlength);
+if(substr($PNGdata,0,8) ne "\x89PNG\r\n\x1a\n" || length($PNGdata) > 1_000_000){&error("画像の形式が不正です");}
+#データ開始セグメント：PNGデータサイズの最終+1
 
 
 #PNGデータをファイルに書き込む
