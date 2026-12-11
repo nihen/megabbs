@@ -2,7 +2,8 @@
 // 合言葉は見た目の順番を CSS で崩して表示する。DOM を順に読む AI には読めるが、画面を見る人間には読めない。
 (function () {
   var me = document.currentScript, board = me && me.getAttribute('data-board');
-  if (!board) return;
+  if (!board || window.__megabbsBotgate) return;
+  window.__megabbsBotgate = true;
   var css = document.createElement('style');
   css.textContent = '#bg-dlg{max-width:560px;border:2px solid #A73D4A;padding:1em}' +
     '#bg-dlg .p{display:flex;flex-wrap:wrap;gap:.2em;padding:.5em;margin:.5em 0;background:#f4f4f4;user-select:none}' +
