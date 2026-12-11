@@ -100,7 +100,7 @@ print <<"EOF";
 <br><br>
 <a href="$htmlzpath/$FORM{bo}/index.html"><b>最初のページを見る</b></a>　
 </font>
-<p align="right"><a href="http://www.megabbs.com/megabbs/index.html">$cgi ver.$ver<br>
+<p align="right"><a href="https://github.com/nihen/megabbs">$cgi ver.$ver<br>
   (c)megabbs</a> (<a href="http://around.tripod.co.jp/">original</a>)</p>
 </body></html>
 EOF

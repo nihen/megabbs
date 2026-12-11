@@ -221,7 +221,7 @@ print <<"EOF";
 　<a href=./readres.cgi?bo=$FORM{bo}&vi=$logg>レスを全部見る</a>
 　<a href=./readres.cgi?bo=$FORM{bo}&vi=$logg&rm=100>最新レス100件を見る</a>
 </font><br><br>
-<a href="http://www.megabbs.com/megabbs/index.html">$cgi ver.$ver<br>
+<a href="https://github.com/nihen/megabbs">$cgi ver.$ver<br>
   (c)megabbs</a> (<a href="http://around.tripod.co.jp/">original</a>)
 </BODY>
 </html>

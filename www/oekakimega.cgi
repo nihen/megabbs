@@ -357,7 +357,7 @@ Macの方はプラウザーを<a href="http://www.icab.de/download.html" target="_blank">
 </p>
 
 </CENTER>
-<p align="right"><a href="http://www.megabbs.com/megabbs/index.html">$cgi ver.$ver<br>
+<p align="right"><a href="https://github.com/nihen/megabbs">$cgi ver.$ver<br>
   (c)megabbs</a> (<a href="http://around.tripod.co.jp/">original</a>)</p>
 </BODY>
 </HTML>
@@ -464,7 +464,7 @@ pre<input type="checkbox" name="pre" value="on">　
 <input type=submit value="スレッドを立てる" name="submit"><br>
     <TEXTAREA NAME="com" COLS="80" ROWS="8" wrap="soft"></TEXTAREA>
 </form>
-<p align="right"><a href="http://www.megabbs.com/megabbs/index.html">$cgi ver.$ver<br>
+<p align="right"><a href="https://github.com/nihen/megabbs">$cgi ver.$ver<br>
   (c)megabbs</a> (<a href="http://around.tripod.co.jp/">original</a>)</p>
 </body></html>
 _EOF_

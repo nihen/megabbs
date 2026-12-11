@@ -163,7 +163,7 @@ print <<"_EOF_";
 <tr><th colspan=4>総合カウント：$allpv</th></tr>
 </table>
 
-<p align="right"><a href="http://www.megabbs.com/megabbs/index.html">$cgi ver.$ver<br>
+<p align="right"><a href="https://github.com/nihen/megabbs">$cgi ver.$ver<br>
   (c)megabbs</a> (<a href="http://around.tripod.co.jp/">original</a>)</p>
 </body></html>
 _EOF_

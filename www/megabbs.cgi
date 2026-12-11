@@ -1078,7 +1078,7 @@ $table4
   </TR>
 </TABLE>
 $rogositabo
-<p align=right><a href=http://www.megabbs.com/megabbs/index.html>$cgi ver.$ver<br>
+<p align=right><a href=https://github.com/nihen/megabbs>$cgi ver.$ver<br>
   (c)megabbs</a> (<a href=http://around.tripod.co.jp/>original</a>)
 _EOF_
 if($oekaki eq "yes"){
