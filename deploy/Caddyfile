@@ -1,0 +1,8 @@
+www.megabbs.com {
+	encode gzip
+	reverse_proxy megabbs:80
+}
+
+megabbs.com {
+	redir https://www.megabbs.com{uri} permanent
+}

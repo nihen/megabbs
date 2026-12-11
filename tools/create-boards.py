@@ -30,7 +30,7 @@ class Form(HTMLParser):
 
 text = open(menu, "rb").read().decode("cp932")
 boards = []
-for bid, name in re.findall(r'href="https://megabbs\.com/(\w+)/index\.html"\s*>([^<]+)</a>', text):
+for bid, name in re.findall(r'href="https://(?:www\.)?megabbs\.com/(\w+)/index\.html"\s*>([^<]+)</a>', text):
     if bid not in [b for b, _ in boards]: boards.append((bid, name))
 
 for bid, name in boards:
